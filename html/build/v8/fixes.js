@@ -22,11 +22,8 @@ function roomKeep(){if(V6.scn!=='dim'||!R||!R.map)return;const M=R.map;for(const
 function warmCol(c){if(typeof c!=='string'||c[0]!=='#'||c.length<7)return'#ff7a2a';const r=parseInt(c.slice(1,3),16),g=parseInt(c.slice(3,5),16),b=parseInt(c.slice(5,7),16),mx=Math.max(r,g,b),mn=Math.min(r,g,b);
  if(mx-mn<30)return'#ff7a2a';let h;if(mx===r)h=((g-b)/(mx-mn)+6)%6;else if(mx===g)h=(b-r)/(mx-mn)+2;else h=(r-g)/(mx-mn)+4;h*=60;
  if(h<=55||h>=330)return c;return h>=250?'#ff3d6a':'#ff7a2a'}
-{const _po=NF.post;NF.post=function(dt){_po.call(this,dt);for(const p of enemyProjectiles)if(!p.foe8){p.foe8=1;p.wc=warmCol(p.color)}}}
-{const _pd=Projectile.prototype.draw;Projectile.prototype.draw=function(){if(!this.foe8||this.spr||this.v8)return _pd.call(this);const c=ctx,col=this.wc||'#ff7a2a',r=this.radius;c.save();c.shadowBlur=0;
- const H=this.history;for(let i=0;i<Math.min(3,H.length);i++){const q=H[i];c.globalAlpha=.32-i*.09;c.fillStyle=col;c.beginPath();c.arc(q.x,q.y,r*(1-i/5),0,PI2);c.fill()}
- c.globalAlpha=1;c.fillStyle='#1a0606';c.beginPath();c.arc(this.x,this.y,r+1.8,0,PI2);c.fill();c.fillStyle=col;c.beginPath();c.arc(this.x,this.y,r,0,PI2);c.fill();
- c.fillStyle='rgba(255,236,210,.9)';c.beginPath();c.arc(this.x-r*.28,this.y-r*.28,Math.max(1,r*.36),0,PI2);c.fill();c.restore()}}
+{const _po=NF.post;NF.post=function(dt){_po.call(this,dt);for(const p of enemyProjectiles)if(!p.foe8){p.foe8=1;p.wc=warmCol(p.color);if(!p.spr&&!p.v8)p.color=p.wc}}}
+/* v8.1: a forma original do tiro (miolo claro com brilho e rastro) voltou; só a cor ficou quente */
 /* --- 3) sombra sob inimigos comuns --- */
 {const _ed=Enemy.prototype.draw;Enemy.prototype.draw=function(){if(!this.bd&&!this.dum&&!(this.hid&&!this.rev)){const c=ctx,r=this.radius||12;c.save();c.globalAlpha=.34;c.fillStyle='#000';c.beginPath();c.ellipse(this.x,this.y+r*.85,r*.95,r*.36,0,0,PI2);c.fill();c.restore()}return _ed.call(this)}}
 /* --- 4) evolução espera o fim da luta --- */

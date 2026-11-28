@@ -100,3 +100,9 @@ html body #nx-pm h2{font:700 24px 'DVPixel',system-ui!important;color:var(--dv-g
 html body #nx-pmsg{font:700 12px 'DVPixel',monospace!important;color:var(--dv-gold)!important}
 html body #nx-pm .nx-bb,html body #nx-title .nx-bb{border-radius:0!important;border:0!important;background:var(--dv-btn2) 0 0/100% 100%!important;color:var(--dv-gold2)!important;font:700 13px 'DVPixel',monospace!important}
 html body .v6cred{border-radius:0!important;border:2px solid #3a2a16!important}html body .v6cred summary{color:var(--dv-gold2)!important;font-family:'DVPixel',system-ui}
+/* v8.1: sem aparar; sem abas de mods, bibliotecas e editor; objetivo em uma linha; item ativo compacto */
+html body #v6pry{display:none!important}
+html body #nx-p .nx-n button[data-t=mods],html body #nx-p .nx-n button[data-t=lib],html body #nx-p .nx-n button[data-t=ed]{display:none!important}
+html body #v6obj{max-width:min(52vw,360px)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #hubchip{border-radius:0!important;border-style:solid!important;border-width:8px!important;border-image:var(--dv-btn2) 4 fill / 8px stretch!important;background:transparent!important;font:700 11px 'DVPixel',system-ui!important;max-width:40vw!important}
+html body #hubchip.v8none{max-width:64px!important;padding:2px 6px!important}html body #hubchip.v8none span{display:none}html body #hubchip.v8none small:after{content:' +'}

@@ -46,8 +46,8 @@ function crtUpd(dt){const id=ARN.cur&&ARN.cur.id;if(V6.scn!=='garden'||!id){CRT.
   else{if(d<90){b.st=2;b.hd=2.5}if(b.st===2){b.hd-=dt;if(b.hd<=0&&d>=90)b.st=0}else{if(!b.tx||b.t>5){b.t=0;b.tx=b.x+(rd()-.5)*120;b.ty=b.y+(rd()-.5)*60}const a=Math.atan2(b.ty-b.y,b.tx-b.x),nx=b.x+Math.cos(a)*14*dt,ny=b.y+Math.sin(a)*14*dt;if(walkable(nx,ny)&&Math.hypot(b.tx-b.x,b.ty-b.y)>3){b.x=nx;b.y=ny;b.dir=Math.abs(Math.cos(a))>Math.abs(Math.sin(a))?(Math.cos(a)>0?'r':'l'):(Math.sin(a)>0?'d':'u')}}}
   if(b.x<v.x0-140||b.x>v.x1+140||b.y<v.y0-200||b.y>v.y1+140||b.al<0||b.t>60)CRT.L.splice(i,1)}}
 function crtDraw(c,front){for(const b of CRT.L){if((b.y>=player.y)!==front)continue;let an,fr;
- if(b.k==='bi'){an=b.st?(b.f>0?'bi_fr':'bi_fl'):(b.f>0?'bi_pr':'bi_pl');fr=b.st?Math.floor(b.t*14):((b.t*3|0)%3===0?Math.floor(b.t*10)%4:0)}
- else if(b.k==='sq'){an=b.st?(b.f>0?'sq_rr':'sq_rl'):(b.f>0?'sq_sr':'sq_sl');fr=b.st?Math.floor(b.t*12):(((b.t%3)<.2)?1:0)}
+ if(b.k==='bi'){an=b.st?(b.f>0?'bi_fl':'bi_fr'):(b.f>0?'bi_pl':'bi_pr');fr=b.st?Math.floor(b.t*14):((b.t*3|0)%3===0?Math.floor(b.t*10)%4:0)}
+ else if(b.k==='sq'){an=b.st?(b.f>0?'sq_rl':'sq_rr'):(b.f>0?'sq_sl':'sq_sr');fr=b.st?Math.floor(b.t*12):(((b.t%3)<.2)?1:0)}
  else{if(b.st===2){an='tu_hd';fr=3}else{an='tu_w'+(b.dir||'d');fr=Math.floor(b.t*4)}}
  c.save();c.globalAlpha=Math.max(0,Math.min(1,b.al));if(b.k!=='bi'||!b.st){c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.ellipse(b.x,b.y,5*GP,1.6*GP,0,0,PI2);c.fill()}v8img(c,'v8hub',an,fr,Math.round(b.x),Math.round(b.y),GP,{sm:false});c.restore()}}
 /* ---------- árvores e arbustos da estação no Jardim; vaga-lumes à noite ---------- */
@@ -63,6 +63,6 @@ function ffDraw(c){const out=ARN.cur&&(ARN.cur.id==='jardim'||(HRG[ARN.cur.id]&&
   c.globalAlpha=a*.3;c.fillStyle='#d8ff7a';c.beginPath();c.arc(x,y,5,0,PI2);c.fill();c.globalAlpha=a;c.fillRect(x-1,y-1,2,2)}c.restore()}
 {const _po=NF.post;NF.post=function(dt){_po.call(this,dt);if(V6.scn==='garden'){safe(extUpd,dt);safe(crtUpd,dt)}else{EXT.L.length=0;CRT.L.length=0;EXT.reg=null}}}
 {const _rb=NF.renderBeforePlayer;NF.renderBeforePlayer=function(){if(_rb)_rb.apply(this,arguments);if(V6.scn==='garden'){safe(extDraw,ctx,false);safe(crtDraw,ctx,false)}}}
-{const _ra=NF.renderAfterWorld;NF.renderAfterWorld=function(){if(V6.scn==='garden'){safe(extDraw,ctx,true);safe(crtDraw,ctx,true)}if(_ra)_ra.apply(this,arguments);safe(ffDraw,ctx)}}
-{const _ad=NF.arenaDraw;NF.arenaDraw=function(c){const r=_ad.apply(this,arguments);if(ARN.cur&&ARN.cur.id==='jardim')safe(jdDraw,c,ARN.cur);return r}}
+{const _ra=NF.renderAfterWorld;NF.renderAfterWorld=function(){if(V6.scn==='garden'){safe(extDraw,ctx,true);safe(crtDraw,ctx,true)}if(_ra)_ra.apply(this,arguments)}}   // v8.1: vaga-lumes removidos (pedido do criador)
+/* v8.1: as árvores e arbustos soltos no Jardim saíram (ficavam por cima das áreas de uso e sem colisão) */
 }

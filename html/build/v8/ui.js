@@ -46,7 +46,7 @@ function tsDraw(dt){tsInit();const g=TSC.g,t=(TSC.t+=dt);g.imageSmoothingEnabled
 /* dicas com teclas desenhadas na tela de título (e sem o Nick em cima dos botões) */
 function titleHint(){const t1=document.querySelector('#nx-title h1');if(t1&&t1.textContent!=='Doom Valley')t1.textContent='Doom Valley';const L0=document.querySelector('#dvload>div');if(L0&&L0.textContent==='DOOM VALLEY')L0.textContent='Doom Valley';
  const h=document.querySelector('#nx-title .hint');if(!h||h.dataset.v8)return;h.dataset.v8=1;
- h.innerHTML=isTouch?'Arraste para mover · toque nos botões da direita para agir':'<span class="dvk w"></span><span class="dvk a"></span><span class="dvk s"></span><span class="dvk d"></span> anda &nbsp; <span class="dvk b">E</span> interage &nbsp; <span class="dvk space"></span> rola<br><span class="dvk b">F</span> apara &nbsp; <span class="dvk b">Q</span> usa item &nbsp; <span class="dvk esc"></span> pausa';}
+ h.innerHTML=isTouch?'Arraste para mover · toque nos botões da direita para agir':'<span class="dvk w"></span><span class="dvk a"></span><span class="dvk s"></span><span class="dvk d"></span> anda &nbsp; <span class="dvk b">E</span> interage &nbsp; <span class="dvk space"></span> rola<br><span class="dvk b">Q</span> usa item &nbsp; <span class="dvk esc"></span> pausa';}
 {let n=0;const iv=setInterval(()=>{safe(titleHint);if(++n>40)clearInterval(iv)},250)}
 /* atalhos 1/2/3 (e setas + Enter) na escolha de evolução */
 {let sel=-1;window.addEventListener('keydown',e=>{const m=document.getElementById('level-up-modal');if(!m||m.style.display!=='flex')return;const cards=[...m.querySelectorAll('.upgrade-card')];if(!cards.length)return;
