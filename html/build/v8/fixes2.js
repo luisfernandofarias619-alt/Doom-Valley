@@ -38,3 +38,23 @@ rChips=function(){};
 /* Sobre: some a chave do modo desenvolvedor e a lista da API (o modo dev agora é pelos 5 toques no Nick) */
 {const ab2=T.ab;T.ab=()=>{let s=ab2();s=s.replace(/<p class=m>API:[\s\S]*?<\/p>/,'').replace(/<div class=r><span>Modo desenvolvedor[\s\S]*?<\/label><\/div>/,'');return s}}
 {const _po=NF.post;let k=0;NF.post=function(dt){_po.call(this,dt);if((k+=dt)<.4)return;k=0;const ch=document.getElementById('hubchip');if(ch){const none=/nenhum/.test(ch.textContent);ch.classList.toggle('v8none',none)}}}
+/* 8) Saída de casas: o Nick saía no ponto fixo antigo da Cidade (o mapa mudou e as coordenadas ficaram velhas) e, da casa
+      dele, no portão do Jardim. Agora sai na frente da porta da construção de onde veio. */
+{let prev=null;const _hg=hubGo;hubGo=function(id,tx,ty,o){prev=(ARN.cur&&ARN.cur.id)||null;return _hg.apply(this,arguments)};NF.hubGo=hubGo;
+ NF.on('hub:enter',e=>{const from=prev;if(!from||!e)return;const C=curC();if(!C)return;const d=C.M.doors.find(q=>q.to===from);if(d){player.x=(d.x+.5)*TL;player.y=(d.y+1.6)*TL;camUpd(0,true)}});
+ const _tg=hubToGarden;hubToGarden=function(at){const r=_tg.apply(this,arguments);if(prev==='casa'){const s=(GL.st||[]).find(q=>q.id==='casa'||/Casa do Nick/.test(q.n||''));if(s){player.x=s.x;player.y=s.y+(s.iy||30)+26;camUpd(0,true)}}return r}}
+/* 9) Casa do Nick: a planta e a cama tinham colisão maior que o desenho; a cama agora aceita o Nick pelos lados. */
+{const H=HRG.casa;if(H&&H.gen){const g0=H.gen;H.gen=function(){const M=g0.apply(this,arguments);const un=(x,y,w,h)=>{for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)if(i>=0&&j>=0&&i<M.w&&j<M.h)M.so[j*M.w+i]=0};
+ un(16,2,1,1);un(1,4,3,1);return M}}}
+HUB.ints.push((L,C)=>{if(!C||!ARN.cur||ARN.cur.id!=='casa')return;for(const[tx,ty]of[[4,3],[4,4],[1,4],[3,4]])L.push({x:(tx+.5)*TL,y:(ty+.5)*TL,r:40,n:'Cama: descansar',fn:openHome,lh:44})});
+/* 10) Postes: os que caíam no meio da estrada saem; metade vira para o outro lado. Polvo da praia volta para a água. */
+NF.on('hub:enter',e=>{if(!e)return;const C=curC();if(!C)return;const M=C.M,road=k=>k===TK.ST||k===TK.PA;
+ for(let i=M.obj.length-1;i>=0;i--){const o=M.obj[i];if(o.nm!=='lamp'||o.v8)continue;o.v8=1;const tx=Math.floor(o.x/TL),ty=Math.floor((o.y-4)/TL),k=M.t[ty*M.w+tx];
+  if(road(k)&&road(M.t[ty*M.w+tx-1])&&road(M.t[ty*M.w+tx+1])){M.obj.splice(i,1);if(M.so)M.so[ty*M.w+tx]=0;continue}
+  if(o.x>M.w*TL/2){const d0=o.dr;o.dr=(c,q)=>{c.save();c.translate(q.x,0);c.scale(-1,1);c.translate(-q.x,0);d0(c,q);c.restore()}}}
+ if(e.id==='praia'&&typeof SEA8!=='undefined'){for(const s of SEA8.L){if(s.kind!=='polvo')continue;let bx=s.x,by=s.y,bd=1e9;const i0=Math.floor(s.x/TL),j0=Math.floor(s.y/TL);
+  for(let j=j0-8;j<=j0+8;j++)for(let i=i0-8;i<=i0+8;i++){if(i<0||j<0||i>=M.w||j>=M.h)continue;const k=M.t[j*M.w+i];if(k!==TK.WA&&k!==TK.SW&&k!==TK.SH&&k!==TK.DW)continue;const d=Math.hypot(i-i0,j-j0);if(d<bd){bd=d;bx=(i+.5)*TL;by=(j+.5)*TL}}s.x=bx;s.y=by}}});
+/* 11) Tela preta ao mudar a qualidade (celular): a tela grande demais faz o navegador perder o canvas. No toque a escala
+       para em 1,5x, e se o canvas for perdido os mapas pré-desenhados são refeitos quando ele volta. */
+{const _rs=NF.rScale;NF.rScale=()=>{const v=_rs();return isTouch?Math.min(v,1.5):v}}
+{const cv=document.getElementById('gameCanvas');if(cv){cv.addEventListener('contextlost',e=>{e.preventDefault()});cv.addEventListener('contextrestored',()=>{try{for(const k in HUB.regs)delete HUB.regs[k];const A=ARN.cur;if(A){A.cv=A.cg=null;A.gc=null}if(isReg())hubGo(ARN.cur.id,Math.floor(player.x/TL),Math.floor(player.y/TL),{now:1});safe(resize)}catch(err){}})}}
