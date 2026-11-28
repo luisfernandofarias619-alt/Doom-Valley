@@ -1,0 +1,72 @@
+"""Monta o DOOM VALLEY v8.0 a partir do HTML v7.3 enviado pelo criador (o original não é alterado).
+
+Uso:
+    python3 -I build.py <html_origem> <pasta_atlas> <html_saida>
+
+- <pasta_atlas>: saída de assets_v8.py (arquivos <id>.webp + <id>.json).
+- Insere os atlas novos como blocos <script type="application/x-mind-img"> (mesmo formato do jogo) e atualiza a lista
+  de bytes da tela de carregamento.
+- Insere o código v8 (pasta v8/, na ordem de ORDER) dentro do motor, antes do fim do IIFE principal, como as versões 7.x.
+- Aplica o CSS da interface nova (v8/ui.css) no <head>.
+"""
+import sys, os, re, json, base64
+
+SRC, ATLAS, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
+UIDIR = sys.argv[4] if len(sys.argv) > 4 else None
+HERE = os.path.dirname(os.path.abspath(__file__))
+ORDER = ['core.js', 'oculus.js', 'fixes.js', 'ui.js', 'hub.js', 'fp.js']
+VERSION = '8.0.0'
+
+h = open(SRC, encoding='utf-8').read()
+n0 = len(h)
+
+# ---------- 1) atlas novos ----------
+ids = sorted(f[:-5] for f in os.listdir(ATLAS) if f.endswith('.webp'))
+blocks, tables, loader = [], {}, []
+for aid in ids:
+    b64 = base64.b64encode(open(os.path.join(ATLAS, aid + '.webp'), 'rb').read()).decode()
+    blocks.append('<script type="application/x-mind-img" data-id="%s">%s</script>' % (aid, b64))
+    tables[aid] = json.load(open(os.path.join(ATLAS, aid + '.json')))
+    loader.append('["mind-img","%s",%d]' % (aid, len(b64)))
+credit = ('<!-- DOOM VALLEY : IMAGENS (v8.0) · folhas do OCULUS ILLUMINATUS (criador do jogo), Super Pixel Effects Gigapack '
+          '(Will Tice / unTied Games), Kenney (CC0), Brakkosaur, Pixel Farm Tileset (reodesuxz), Cozy Farming Crops, Wild Life, '
+          'Pixel Gnome, Modern Convenience Store (nacl1234), Reclaim! (belilart e angeldustjdr), isometric pixel garden (@sythpixie), '
+          'Cainos Pixel Art Top Down Basic. Uso dentro do jogo; não redistribuir separado. -->\n')
+anchor = '<!-- DOOM VALLEY : PACOTE DE AUDIO (v6.0)'
+assert anchor in h, 'âncora do pacote de áudio não encontrada'
+h = h.replace(anchor, credit + '\n'.join(blocks) + '\n<!-- FIM DAS IMAGENS v8.0 -->\n\n' + anchor, 1)
+
+# lista do carregador (bytes esperados por bloco)
+m = re.search(r'\(function\(\)\{var M=\[(.*?)\],T=0,i;', h)
+assert m, 'lista M do carregador não encontrada'
+h = h[:m.end(1)] + ',' + ','.join(loader) + h[m.end(1):]
+
+# ---------- 2) código v8 dentro do motor ----------
+code = ['/* ===================================================================================================== */',
+        '/* ===== DOOM VALLEY v8.0 (montado por html/build/build.py; fonte em html/build/v8/) ===== */',
+        'Object.assign(ATL,' + json.dumps(tables, separators=(',', ':')) + ');']
+for f in ORDER:
+    p = os.path.join(HERE, 'v8', f)
+    if os.path.exists(p):
+        code.append(open(p, encoding='utf-8').read())
+js = '\n'.join(code) + '\n'
+end_anchor = "console.log('[NEXUS] FX 6.0 ativo');\n})();"
+assert h.count(end_anchor) == 1, 'fim do IIFE principal não encontrado'
+h = h.replace(end_anchor, js + end_anchor, 1)
+h = h.replace("const NF=window.NexusFX={v:'7.3.0'", "const NF=window.NexusFX={v:'%s'" % VERSION, 1)
+
+# ---------- 3) CSS ----------
+def inline(txt):
+    """@@arquivo@@ -> base64 do arquivo da pasta de interface"""
+    if not UIDIR:
+        return txt
+    def rep(m):
+        p = os.path.join(UIDIR, m.group(1))
+        return base64.b64encode(open(p, 'rb').read()).decode() if os.path.exists(p) else ''
+    return re.sub(r'@@([A-Za-z0-9_.]+)@@', rep, txt)
+css = os.path.join(HERE, 'v8', 'ui.css')
+if os.path.exists(css):
+    h = h.replace('</style></head>', '\n/* ===== v8.0 · interface (fontes OFL 1.1: Pixelify Sans, Jacquarda Bastarda 9; molduras Kenney CC0; teclas Brakkosaur) ===== */\n' + inline(open(css, encoding='utf-8').read()) + '\n</style></head>', 1)
+
+open(OUT, 'w', encoding='utf-8').write(h)
+print('ok: %s (%.2f MB -> %.2f MB), atlas: %s' % (OUT, n0 / 1048576, len(h) / 1048576, ', '.join(ids)))

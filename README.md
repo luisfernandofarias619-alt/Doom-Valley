@@ -2,6 +2,13 @@
 
 Doom Valley is a 2D action roguelike blending RPG progression, bullet hell combat, and dimensional exploration. Explore strange worlds, battle unique enemies and powerful bosses, uncover secrets, collect resources, and expand your Garden. The deeper you venture, the more reality begins to break.
 
+## Versão HTML 8.0
+
+O jogo HTML continua sendo desenvolvido em paralelo: [`html/doom-valley.html`](html/doom-valley.html) é a versão 8.0 (Oculus
+Illuminatus refeito pela ficha, interface de pixel, moradores e bichos com assets, correções das análises). O que mudou,
+como montar de novo e as licenças estão em [`html/README.md`](html/README.md). O HTML 7.3 enviado pelo criador fica intacto
+em `html/source/`.
+
 ## Versão Godot 4 (migração do HTML5)
 
 Este repositório contém a migração do jogo HTML5/Canvas (`original/doom-valley.html`, preservado) para **Godot 4.4+** em GDScript.
