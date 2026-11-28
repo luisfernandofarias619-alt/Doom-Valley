@@ -1,0 +1,102 @@
+/* ===== v8.0 · INTERFACE: pixel de verdade em vez de neon genérico =====
+   Por que: a análise humana achou a tela de carregamento, os botões e a UI "clichês, iguais a outros projetos de IA".
+   Linguagem nova: ouro antigo sobre tinta escura (o Templo, o Jardim à noite), molduras de pixel com cantos de templo
+   (Kenney Fantasy UI Borders, CC0, recoloridas), botões de pixel 9-fatias (sem pílulas, sem brilho neon), títulos em
+   Pixelify Sans e o logotipo em Jacquard 24 (fontes OFL 1.1), teclas desenhadas (Brakkosaur) nas dicas.
+   Seletores com "html body" para vencer os estilos que o jogo injeta depois. Textos quebram linha em vez de cortar. */
+@font-face{font-family:'DVPixel';src:url(data:font/woff2;base64,@@f_px4.woff2@@) format('woff2');font-weight:400;font-display:block}
+@font-face{font-family:'DVPixel';src:url(data:font/woff2;base64,@@f_px7.woff2@@) format('woff2');font-weight:700;font-display:block}
+@font-face{font-family:'DVGothic';src:url(data:font/woff2;base64,@@f_goth.woff2@@) format('woff2');font-display:block}
+:root{--dv-ink:#100c09;--dv-ink2:#1b1510;--dv-gold:#d6a845;--dv-gold2:#ffe08a;--dv-bronze:#8a5f24;--dv-text:#f2e7d0;--dv-mute:#bba98c;--dv-red:#ff6a55;--dv-cyan:#78f0ff;--dv-green:#97ff9e;
+ --dv-btn:url(data:image/png;base64,@@b_gold.png@@);--dv-btn2:url(data:image/png;base64,@@b_dark.png@@);--dv-btn3:url(data:image/png;base64,@@b_red.png@@);--dv-btn4:url(data:image/png;base64,@@b_cyan.png@@);
+ --dv-win:url(data:image/png;base64,@@win.png@@);--dv-card:url(data:image/png;base64,@@card.png@@);--dv-div:url(data:image/png;base64,@@div.png@@);--dv-btnf:url(data:image/png;base64,@@btnf.png@@)}
+html body{background:#0a0807;font-family:system-ui,'Segoe UI',Roboto,sans-serif}
+/* ---------- botões ---------- */
+html body button{font:700 15px/1.15 'DVPixel',system-ui,sans-serif;letter-spacing:.05em;color:#2a1706;background:transparent;border-style:solid;border-width:8px;border-radius:0;
+ border-image:var(--dv-btn) 4 fill / 8px stretch;image-rendering:pixelated;padding:4px 14px;text-shadow:0 1px 0 #ffeec4;box-shadow:none;transition:transform .07s,filter .07s;white-space:normal;cursor:pointer}
+html body button:hover{transform:translateY(-1px);filter:brightness(1.08)}
+html body button:active{transform:translateY(1px);filter:brightness(.92)}
+html body button:disabled{filter:grayscale(.85) brightness(.7);transform:none;cursor:default}
+html body .v6b2,html body .v6x,html body #nx-to,html body .v6tabs button{border-image:var(--dv-btn2) 4 fill / 8px stretch!important;background:transparent!important;color:var(--dv-text)!important;text-shadow:0 1px 0 #000}
+html body .v6bd{border-image:var(--dv-btn3) 4 fill / 8px stretch!important;background:transparent!important;color:#fff!important;text-shadow:0 1px 0 #5a0c06}
+html body .v6bg{border-image:var(--dv-btn) 4 fill / 8px stretch!important;background:transparent!important;color:#2a1706!important}
+html body .v6tabs button.a{border-image:var(--dv-btn) 4 fill / 8px stretch!important;color:#2a1706!important;text-shadow:0 1px 0 #ffeec4}
+/* ---------- janelas (painéis contextuais) ---------- */
+html body .v6p{background:radial-gradient(ellipse at 50% 45%,rgba(16,12,9,.55),rgba(4,3,2,.82));font:14px/1.5 system-ui,'Segoe UI',sans-serif;color:var(--dv-text)}
+html body .v6w{background:transparent;border-style:solid;border-width:16px;border-radius:0;border-image:var(--dv-win) 16 fill / 16px stretch;image-rendering:pixelated;box-shadow:0 18px 50px rgba(0,0,0,.75)}
+html body .v6h{border-bottom:0;padding:4px 6px 12px;position:relative}
+html body .v6h:after{content:'';position:absolute;left:8%;right:8%;bottom:0;height:11px;background:var(--dv-div) center/100% 100% no-repeat;image-rendering:pixelated;opacity:.85}
+html body .v6h b{font:700 17px 'DVPixel',system-ui;letter-spacing:.12em;color:var(--dv-gold2);text-shadow:0 2px 0 #3a2508}
+html body .v6h .v6x{min-width:44px;min-height:40px;font-size:15px}
+html body .v6c{padding:12px 8px 6px}
+html body .v6c button{margin:4px;min-height:44px}
+html body .v6r{border-bottom:1px dashed rgba(214,168,69,.16);align-items:flex-start}
+html body .v6r b,html body .v6card b{overflow-wrap:anywhere}
+html body .v6r small,html body .v6s{opacity:.82;font-size:12.5px;color:var(--dv-mute);overflow-wrap:anywhere;white-space:normal}
+html body .v6t{font:700 12px 'DVPixel',monospace;letter-spacing:.14em;color:var(--dv-gold);opacity:1}
+html body .v6card{border-style:solid;border-width:14px;border-radius:0;border-image:var(--dv-card) 16 fill / 14px stretch;image-rendering:pixelated;background:transparent;padding:2px 4px;margin:10px 0}
+html body .v6card h4{font:700 15px 'DVPixel',system-ui;letter-spacing:.08em;color:var(--dv-gold2)}
+html body .v6tag{border-radius:0;background:rgba(214,168,69,.16);color:var(--dv-gold2);font:700 11px 'DVPixel',monospace}
+html body .v6bar{border-radius:0;height:8px;background:#000;box-shadow:inset 0 0 0 1px #4a3415}.v6bar i{box-shadow:inset 0 2px 0 rgba(255,255,255,.25)}
+html body .v6warn{border-radius:0;border:2px solid #a8382c;background:rgba(120,24,16,.25)}
+html body .v6i{border-radius:0;background:rgba(0,0,0,.35);border:2px solid #3a2a16}
+html body .v6i.sel{outline:2px solid var(--dv-gold2)}
+html body .v6sw i{border-radius:0;background:#2a2016;box-shadow:inset 0 0 0 2px #0a0705}html body .v6sw i:after{border-radius:0;background:var(--dv-mute)}
+html body .v6sw input:checked+i{background:var(--dv-gold)}html body .v6sw input:checked+i:after{background:#fff4d0}
+html body .v6r select,html body select{background:#1b1510;color:var(--dv-text);border:2px solid #4a3415;border-radius:0;font:700 13px 'DVPixel',system-ui}
+html body input[type=range]{accent-color:var(--dv-gold)}
+/* ---------- tela de título ---------- */
+html body #nx-title{background:transparent!important}
+html body #nx-title .nxt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px;max-width:min(92vw,560px)}
+html body #nx-title h1{font:400 clamp(58px,14vw,128px)/.95 'DVGothic',serif!important;text-transform:none!important;letter-spacing:.02em!important;color:transparent!important;background:linear-gradient(180deg,#fff3c4 0%,#ffd36a 38%,#c98a2a 62%,#7a4a14 100%);-webkit-background-clip:text;background-clip:text;
+ text-shadow:none!important;filter:drop-shadow(0 3px 0 #2a1606) drop-shadow(0 0 18px rgba(255,190,80,.25));margin:0 0 2px!important}
+html body #nx-title .sub{font:700 13px/1.5 'DVPixel',system-ui!important;letter-spacing:.32em!important;color:var(--dv-mute)!important;opacity:1!important;margin:0 0 18px!important;text-transform:uppercase}
+html body #nx-title button{min-width:min(78vw,300px);font-size:18px;margin:3px 0}
+html body #nx-title .hint,html body #nx-title p.hint{font:400 13px/1.9 'DVPixel',system-ui!important;color:var(--dv-mute)!important;opacity:1!important;max-width:460px}
+html body #nx-title .st{font:700 12px 'DVPixel',monospace!important;color:var(--dv-gold)!important}
+.dvk{display:inline-block;vertical-align:middle;height:24px;min-width:24px;margin:0 2px;image-rendering:pixelated;background-size:100% 100%;font:700 11px/22px 'DVPixel',monospace;color:#2a2f3a;text-align:center}
+.dvk.w{background-image:url(data:image/png;base64,@@k_w.png@@)}.dvk.a{background-image:url(data:image/png;base64,@@k_a.png@@)}.dvk.s{background-image:url(data:image/png;base64,@@k_s.png@@)}.dvk.d{background-image:url(data:image/png;base64,@@k_d.png@@)}
+.dvk.b{background-image:url(data:image/png;base64,@@k_blank.png@@)}.dvk.esc{width:48px;background-image:url(data:image/png;base64,@@k_esc.png@@)}.dvk.shift{width:56px;background-image:url(data:image/png;base64,@@k_shift.png@@)}.dvk.space{width:88px;background-image:url(data:image/png;base64,@@k_space.png@@)}
+/* ---------- evolução (escolha de upgrade) ---------- */
+html body #level-up-modal{background:transparent;border-style:solid;border-width:16px;border-radius:0;border-image:var(--dv-win) 16 fill / 16px stretch;image-rendering:pixelated;box-shadow:0 18px 60px rgba(0,0,0,.8);backdrop-filter:none;padding:10px 14px 14px;counter-reset:dvup}
+html body #level-up-modal h2{font:700 20px 'DVPixel',system-ui!important;letter-spacing:.2em!important;color:var(--dv-gold2)!important;text-shadow:0 2px 0 #3a2508}
+html body .upgrade-card{position:relative;border-style:solid;border-width:14px;border-radius:0;border-image:var(--dv-card) 16 fill / 14px stretch;background:transparent;padding:4px 6px 4px 40px;counter-increment:dvup;transition:transform .08s}
+html body .upgrade-card:before{content:counter(dvup);position:absolute;left:2px;top:50%;transform:translateY(-50%);width:26px;height:26px;background:var(--dv-btn) 0 0/100% 100%;image-rendering:pixelated;font:700 13px/26px 'DVPixel',monospace;color:#2a1706;text-align:center}
+html body .upgrade-card:hover,html body .upgrade-card.kb{transform:translateX(3px);background:rgba(214,168,69,.08);border-color:transparent;box-shadow:none}
+html body .upgrade-card h3{font:700 15px 'DVPixel',system-ui!important;color:var(--dv-gold2)!important;letter-spacing:.06em}
+html body .upgrade-card p{opacity:.85!important;color:var(--dv-text);font-size:12.5px!important}
+/* ---------- fim de jogo ---------- */
+html body #game-over h1{font:400 clamp(48px,11vw,92px) 'DVGothic',serif!important;color:#ff6a55!important;text-shadow:0 3px 0 #2a0604,0 0 24px rgba(255,80,60,.35)!important}
+/* ---------- HUD de combate ---------- */
+html body .bar-container{border-radius:0;height:12px;background:#0a0705;border:2px solid #3a2a16;box-shadow:0 2px 0 rgba(0,0,0,.6);overflow:hidden}
+html body #hp-bar{background:linear-gradient(180deg,#ff9a8a 0 25%,#e0443a 25% 75%,#9a1e18 75%)}
+html body #xp-bar{background:linear-gradient(180deg,#f8ffb0 0 25%,#c6e83a 25% 75%,#7a9a10 75%)}
+html body .stats{font:700 12px 'DVPixel',monospace!important;letter-spacing:.14em!important;color:var(--dv-text)!important;text-shadow:0 2px 0 #000}
+html body #v6obj,html body #v6bagl{font:700 12px/1.4 'DVPixel',monospace!important;letter-spacing:.06em!important}
+/* ---------- botões de toque ---------- */
+html body #v6btns button{border-radius:0;border-width:8px;border-style:solid;border-image:var(--dv-btn2) 4 fill / 8px stretch;background:transparent;font:700 12px 'DVPixel',system-ui;color:var(--dv-text)}
+html body #v6act{border-image:var(--dv-btn) 4 fill / 8px stretch!important;color:#2a1706!important}
+html body #v6rol{border-image:var(--dv-btn4) 4 fill / 8px stretch!important;color:#062228!important}
+html body #nx-ps{border-radius:0!important;border:0!important;background:var(--dv-btn2) 0 0/100% 100%!important;image-rendering:pixelated;color:var(--dv-gold2)!important;font:700 13px 'DVPixel',monospace!important}
+/* ---------- carregamento ---------- */
+html body #dvload{background:radial-gradient(ellipse at 50% 42%,#1d140c 0%,#0a0705 60%,#050403 100%)!important;font-family:'DVPixel',monospace!important;gap:18px!important}
+html body #dvload>div:first-child{font:400 clamp(58px,14vw,112px)/.9 'DVGothic',serif!important;letter-spacing:.02em!important;color:transparent!important;background:linear-gradient(180deg,#fff3c4,#ffd36a 40%,#c98a2a 65%,#7a4a14);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 3px 0 #2a1606)}
+html body #dvload>div:nth-child(2){height:18px!important;width:min(76vw,380px)!important;border:0!important;border-radius:0!important;border-style:solid!important;border-width:8px!important;border-image:var(--dv-btn2) 4 fill / 8px stretch!important;image-rendering:pixelated;padding:0;box-sizing:content-box;overflow:hidden}
+html body #dvload #dvlb{background:repeating-linear-gradient(90deg,#ffd36a 0 10px,#e2ae4a 10px 12px)!important;box-shadow:inset 0 3px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.25)}
+html body #dvload #dvlt{font:700 13px 'DVPixel',monospace!important;letter-spacing:.24em!important;color:var(--dv-gold2)!important}
+html body #dvload #dvls{font:400 12px 'DVPixel',monospace!important;color:var(--dv-mute)!important;letter-spacing:.08em}
+html body #dvload:after{content:attr(data-tip);position:absolute;bottom:9vh;left:50%;transform:translateX(-50%);width:min(86vw,520px);text-align:center;font:400 13px/1.6 'DVPixel',system-ui;color:#9a8a6e}
+@media (max-width:560px){html body .v6w{border-width:12px;border-image-width:12px}html body button{font-size:14px}}
+
+/* retrato do morador na conversa */
+html body .v8por{float:left;width:96px;height:96px;image-rendering:pixelated;margin:2px 12px 8px 0;border-style:solid;border-width:10px;border-image:var(--dv-card) 16 fill / 10px stretch}
+/* ---------- painel de opções (NX) e pausa ---------- */
+html body #nx-p{background:transparent!important;border-style:solid!important;border-width:16px!important;border-radius:0!important;border-image:var(--dv-win) 16 fill / 16px stretch!important;image-rendering:pixelated;color:var(--dv-text);box-shadow:0 18px 60px rgba(0,0,0,.8)}
+html body #nx-p button{border-radius:0;border-style:solid;border-width:8px;border-image:var(--dv-btn2) 4 fill / 8px stretch;background:transparent;color:var(--dv-text);font:700 13px 'DVPixel',system-ui;padding:2px 10px}
+html body #nx-p .nx-n button.a,html body #nx-p .nx-n button.on,html body #nx-p .nx-n button[aria-selected=true]{border-image:var(--dv-btn) 4 fill / 8px stretch;color:#2a1706}
+html body #nx-p b,html body #nx-p h3,html body #nx-p summary{font-family:'DVPixel',system-ui;color:var(--dv-gold2)!important}
+html body #nx-pm{background:radial-gradient(ellipse at 50% 45%,rgba(16,12,9,.6),rgba(4,3,2,.88))}
+html body #nx-pm h2{font:700 24px 'DVPixel',system-ui!important;color:var(--dv-gold2)!important;letter-spacing:.24em!important;text-shadow:0 2px 0 #3a2508}
+html body #nx-pmsg{font:700 12px 'DVPixel',monospace!important;color:var(--dv-gold)!important}
+html body #nx-pm .nx-bb,html body #nx-title .nx-bb{border-radius:0!important;border:0!important;background:var(--dv-btn2) 0 0/100% 100%!important;color:var(--dv-gold2)!important;font:700 13px 'DVPixel',monospace!important}
+html body .v6cred{border-radius:0!important;border:2px solid #3a2a16!important}html body .v6cred summary{color:var(--dv-gold2)!important;font-family:'DVPixel',system-ui}
