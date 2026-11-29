@@ -10,7 +10,7 @@ import sys, os, glob, json, re
 import numpy as np
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from atlas import Atlas, load, crop, trim, scale, key_dark, key_color, hue_shift, tint
+from atlas import Atlas, load, crop, own_crop, trim, scale, key_dark, key_color, hue_shift, tint
 
 SRC, RIG, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 
@@ -73,7 +73,7 @@ inner = np.zeros(bar.shape[:2], bool); inner[28:62, 150:860] = True
 yel = inner & (hsv[..., 1] > 120) & (hsv[..., 2] > 150)
 bar[yel, :3] = np.array([22, 16, 12])
 oc.add('bar', Image.fromarray(bar.astype(np.uint8), 'RGBA'), anchor=(0, 0))
-for i, r in enumerate([(30, 905, 90, 75), (330, 888, 98, 104), (235, 886, 92, 96)]):   # três símbolos do selo
+for i, r in enumerate([(30, 905, 90, 77), (330, 888, 98, 104), (235, 886, 92, 96)]):   # três símbolos do selo (v8.5: a base do triângulo ia até y=980)
     im, _ = trim(crop(UI, r), 1, 20)
     oc.add('sym', scale(im, .5), anchor=(.5, .5))
 oc.save(OUT)
@@ -94,16 +94,17 @@ def green_flame(im):
     return Image.fromarray(a.astype(np.uint8), 'RGBA')
 tp = Atlas('v8tp', quality=84)
 S = .8
-def T(anim, r, s=S, anchor=(.5, 1.0), fn=None):
-    im, _ = trim(crop(TS, r), 1, 12)
+def T(anim, r, s=S, anchor=(.5, 1.0), fn=None, own=None):
+    # own=ext: recorte pelo próprio objeto (apaga lasca de vizinho; o objeto pode passar ext px da borda)
+    im, _ = trim(own_crop(TS, r, ext=own) if own is not None else crop(TS, r), 1, 12)
     if fn:
         im = fn(im)
     tp.add(anim, scale(im, s), anchor)
 for r in [(18, 20, 105, 243), (137, 20, 106, 243), (258, 20, 110, 243), (382, 20, 110, 243), (506, 20, 108, 238), (1072, 20, 96, 245)]:
     T('wall', r)
 T('gate', (623, 20, 289, 245))
-T('banner', (925, 18, 118, 252), anchor=(.5, 0))
-T('altar', (1195, 10, 340, 292))
+T('banner', (925, 18, 118, 256), anchor=(.5, 0))   # v8.5: a ponta de baixo ia até y=273
+T('altar', (1193, 10, 343, 292), own=0)   # v8.5: 2 px da esquerda; o topo do piso de baixo entrava no recorte
 for r in [(12, 293, 152, 150), (180, 293, 152, 150), (350, 291, 166, 154), (535, 291, 166, 154), (720, 291, 162, 154), (898, 291, 158, 154), (1073, 293, 155, 150)]:
     T('floor', r, anchor=(0, 0))
 for r in [(14, 605, 71, 171), (99, 605, 72, 176), (246, 605, 90, 169)]:
@@ -112,12 +113,13 @@ T('chainpil', (186, 603, 43, 170)); T('thinpil', (583, 603, 34, 183)); T('throne
 for r in [(625, 603, 76, 182), (713, 606, 72, 179)]:
     T('brazier', r)
     T('braziergreen', r, fn=green_flame)
-T('hourglass', (801, 613, 88, 178)); T('crystal', (912, 622, 92, 168)); T('cluster', (1025, 609, 94, 177))
-T('pyramid', (1127, 620, 113, 166)); T('diamond', (1250, 629, 91, 101)); T('runeeye', (1357, 621, 164, 160), anchor=(.5, .5))
-T('runecircle', (14, 801, 163, 193), anchor=(.5, .5)); T('pillars', (187, 791, 192, 206)); T('ring', (388, 831, 211, 161), anchor=(.5, .6))
+T('hourglass', (801, 613, 79, 178)); T('crystal', (880, 612, 135, 180), anchor=(.58, 1.0));   # v8.5: a haste com corrente é da base do cristal (antes: metade na ampulheta, base do cristal cortada; âncora no corpo do cristal)
+T('cluster', (1025, 609, 94, 177))
+T('pyramid', (1127, 620, 113, 166)); T('diamond', (1250, 629, 91, 101)); T('runeeye', (1357, 621, 164, 160), anchor=(.5, .5), own=12)   # v8.5: brilho do canto inteiro, sem a borda do baú de cima
+T('runecircle', (14, 801, 163, 193), anchor=(.5, .5)); T('pillars', (187, 791, 192, 206)); T('ring', (388, 828, 211, 164), anchor=(.5, .6))
 T('arch', (806, 817, 177, 176)); T('rubble', (986, 843, 142, 146))
 for r in [(1132, 852, 65, 105), (1218, 823, 60, 87), (1290, 881, 52, 82), (1215, 927, 56, 66), (1481, 908, 42, 67)]:
-    T('rock', r, anchor=(.5, .5))
+    T('rock', r, anchor=(.5, .5), own=4)   # v8.5: sem pontas dos estilhaços vizinhos
 T('cliff', (12, 462, 165, 133), anchor=(0, 0)); T('cliff', (179, 462, 182, 133), anchor=(0, 0))
 T('altarblock', (949, 463, 228, 131)); T('eyebox', (1380, 469, 143, 142))
 tp.save(OUT)
@@ -218,8 +220,10 @@ def fit(im):
     return Image.fromarray(np.dstack([rgb, a[..., 3]]).astype(np.uint8), 'RGBA')
 TR = fit(load(os.path.join(BR, '06_Environment', 'Trees.png')))
 for row in range(4):
-    hb.add('tree', crop(TR, (0, row * 80, 56, 80)), ax=28, ay=78)
-    hb.add('pine', crop(TR, (56, row * 80, 56, 80)), ax=28, ay=78)
+    # v8.5: o carvalho vai até x=58 e o recorte de 56 px cortava a copa; o pinheiro começava em 56 e levava a borda do
+    # carvalho (a lasca azul à esquerda dos pinheiros). Pinheiro de 62 em diante, com a mesma âncora na folha (x=84).
+    hb.add('tree', crop(TR, (0, row * 80, 62, 80)), ax=28, ay=78)
+    hb.add('pine', crop(TR, (62, row * 80, 50, 80)), ax=22, ay=78)
 BU = fit(load(os.path.join(BR, '06_Environment', 'Bushes_Big.png')))
 for row in range(4):
     for col in range(4):

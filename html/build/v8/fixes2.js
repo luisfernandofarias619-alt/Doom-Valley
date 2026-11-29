@@ -50,7 +50,7 @@ HUB.ints.push((L,C)=>{if(!C||!ARN.cur||ARN.cur.id!=='casa')return;for(const[tx,t
 /* 10) Postes: os que caíam no meio da estrada saem; metade vira para o outro lado. Polvo da praia volta para a água. */
 NF.on('hub:enter',e=>{if(!e)return;const C=curC();if(!C)return;const M=C.M,road=k=>k===TK.ST||k===TK.PA;
  for(let i=M.obj.length-1;i>=0;i--){const o=M.obj[i];if(o.nm!=='lamp'||o.v8)continue;o.v8=1;const tx=Math.floor(o.x/TL),ty=Math.floor((o.y-4)/TL),k=M.t[ty*M.w+tx];
-  if(road(k)&&road(M.t[ty*M.w+tx-1])&&road(M.t[ty*M.w+tx+1])){M.obj.splice(i,1);if(M.so)M.so[ty*M.w+tx]=0;continue}
+  if(road(k)&&road(M.t[ty*M.w+tx-1])&&road(M.t[ty*M.w+tx+1])){M.obj.splice(i,1);if(M.so)M.so[ty*M.w+tx]=0;M.lights=M.lights.filter(l=>Math.hypot(l[0]-(tx+.5)*TL,l[1]-(ty+.2)*TL)>6);continue}   // v8.5: a luz do poste sai junto
   if(o.x>M.w*TL/2){const d0=o.dr;o.dr=(c,q)=>{c.save();c.translate(q.x,0);c.scale(-1,1);c.translate(-q.x,0);d0(c,q);c.restore()}}}
  if(e.id==='praia'&&typeof SEA8!=='undefined'){for(const s of SEA8.L){if(s.kind!=='polvo')continue;let bx=s.x,by=s.y,bd=1e9;const i0=Math.floor(s.x/TL),j0=Math.floor(s.y/TL);
   for(let j=j0-8;j<=j0+8;j++)for(let i=i0-8;i<=i0+8;i++){if(i<0||j<0||i>=M.w||j>=M.h)continue;const k=M.t[j*M.w+i];if(k!==TK.WA&&k!==TK.SW&&k!==TK.SH&&k!==TK.DW)continue;const d=Math.hypot(i-i0,j-j0);if(d<bd){bd=d;bx=(i+.5)*TL;by=(j+.5)*TL}}s.x=bx;s.y=by}}});

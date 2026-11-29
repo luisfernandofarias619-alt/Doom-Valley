@@ -144,7 +144,7 @@ gwrap('cidade',M=>{for(const[x,y,a]of[[5,36,'pf_log'],[16,35,'pf_crate'],[16,34,
 
 /* ---------- 5b) praça: fonte octogonal do Deco (criador) e barris do Deco perto da Ferraria ---------- */
 NF.on('hub:enter',e=>{if(!e||e.id!=='cidade'||!W8()||!ATL.v8w.dfount)return;const C=curC();if(!C)return;const M=C.M,o=M.obj.find(q=>q.nm==='fountain');if(!o||o.v8f)return;o.v8f=1;
- for(const q of M.obj){if(q.nm!=='bench'||!q.so)continue;const tx=q.so[0];if(tx!==24&&tx!==34)continue;const nx=tx===24?22:36;M.so[q.so[1]*M.w+tx]=0;q.so=[nx,q.so[1],1,1];q.x+=(nx-tx)*TL;M.so[q.so[1]*M.w+nx]=1}   // bancos abrem espaço para a fonte
+ for(const q of M.obj){if(q.nm!=='bench'||!q.so)continue;const tx=q.so[0];if(tx!==24&&tx!==34)continue;const nx=tx===24?23:37;M.so[q.so[1]*M.w+tx]=0;q.so=[nx,q.so[1],1,1];q.x+=(nx-tx)*TL;M.so[q.so[1]*M.w+nx]=1}   // bancos abrem espaço para a fonte; v8.5: simétricos, centro a 7 ladrilhos do centro da fonte (30,5), 1 ladrilho livre de cada lado; (38,19) é o ponto da barraca
  mSolid(M,27,20,7,4);o.yo=-30;o.dr=(c,q)=>{c.save();c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.ellipse(q.x,q.y-36,128,44,0,0,PI2);c.fill();c.restore();dw(c,'dfount',Math.floor(HUB.t*8),q.x,q.y+10,{sx:1,sy:1})}});
 gwrap('cidade',M=>{for(const[x,y,i]of[[46,35,0],[46,34,2],[53,35,1],[53,34,3]]){mObj(M,{k:'deco',x:(x+.5)*TL,y:(y+1)*TL-2,dr:(c,q)=>{if(W8())v8img(c,'v8w','dbarrel',i,Math.round(q.x),Math.round(q.y),GP*.5,{sm:false})}});mSolid(M,x,y,1,1)}});
 /* ---------- 6) boca da mina no Deserto ---------- */

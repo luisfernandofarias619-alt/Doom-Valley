@@ -108,7 +108,7 @@ A.add('counter', reg(KC, (0, 0, 32, 18)), **bot)
 A.add('counter', reg(KC, (0, 32, 32, 50)), **bot)
 A.add('paint', reg(DEC, (0, 144, 40, 162)), **bot)
 A.add('paint', reg(DEC, (44, 144, 90, 162)), **bot)
-A.add('axes', reg(DEC, (16, 80, 48, 100)), **bot)
+A.add('axes', reg(DEC, (16, 76, 48, 100)), **bot)   # v8.5: as lâminas iam até y=77
 A.add('shield', reg(DEC, (64, 76, 98, 112)), **bot)
 A.add('fishp', reg(DEC, (112, 76, 144, 98)), **bot)
 A.add('carpR', reg(CAR, (16, 0, 72, 84)), anchor=(.5, .5))
@@ -144,8 +144,8 @@ A.add('wallW', RW.crop((96, 64, 144, 112)), ax=0, ay=0)   # tábuas
 A.add('wallL', RW.crop((8, 0, 40, 48)), ax=0, ay=0)       # toras
 A.add('door1', reg(DW, (0, 0, 16, 34)), **bot)
 A.add('door2', reg(DW, (32, 0, 64, 34)), **bot)
-A.add('win1', reg(DW, (8, 48, 32, 66)), **bot)
-A.add('win2', reg(DW, (40, 48, 64, 66)), **bot)
+A.add('win1', reg(DW, (6, 48, 32, 72)), **bot)   # v8.5: o peitoril ia até y=69 (e 1 px à esquerda)
+A.add('win2', reg(DW, (40, 48, 64, 72)), **bot)
 
 # ---------- 8) Deco (arte do criador): fonte octogonal animada e barris ----------
 FO = load(os.path.join(DECO, 'shrine or fountain 160x128-on grass.png'))

@@ -184,10 +184,11 @@ function playIntro(re){const inG=V6.scn==='garden'&&ARN.cur&&ARN.cur.id==='jardi
  {t:4.8,draw:sBatida,cap:'Em algum lugar, um coração ainda bate.',fade:'#000'},
  {t:4.4,draw:sMontagem,cap:'Dentro do N.E.X.U.S., a máquina guarda o resto: a consciência de Nick Speedwagon.'}];
  if(inG)L.push(
- {t:3.8,look:()=>[player.x,player.y-20],cut:1,fx:SFXK[s],cap:'Ele abre os olhos num jardim que não deveria existir. É o refúgio dele.',fade:'#fff'},
+ {t:3.8,look:()=>[player.x,player.y-20],cut:1,fx:SFXK[s],cap:'Ele abre os olhos numa fazenda que não deveria existir. É o refúgio dele.',fade:'#fff'},
  {t:3.3,look:()=>gpos('casa'),zoom:1.35,cap:'Na casa, o computador escolhe o destino do portal.'},
+ {t:3.6,look:()=>{const f=NF.farm8&&NF.farm8.origin();return f?[f[0]+18*TL,f[1]+12*TL]:null},cap:'Ao lado, a terra da fazenda: limpe, are e plante em qualquer ladrilho livre.'},
  {t:3.6,look:()=>gpos('portal'),zoom:1.35,cap:'O portal leva às dimensões. Ele sempre volta com o que conseguir carregar.'},
- {t:3.1,look:()=>{try{const G=GATE();return[G.x,G.y-50]}catch(e){return null}},cap:'O portão da cerca de baixo leva à Cidade.'});
+ {t:3.1,look:()=>{try{const G=GATE();return[G.x,G.y-50]}catch(e){return null}},cap:'O portão da cerca de baixo leva a Novo Jardim, a cidade.'});
  c8Play(L,()=>{if(re)return;const D=V6.D;if(D){D.prog.intro=1;saveSoon('')}
   setTimeout(()=>hudMsg(isTouch?'Arraste do lado esquerdo para andar · AÇÃO perto dos objetos':'WASD para andar · E perto dos objetos','#7dff9a'),300);setTimeout(()=>hudMsg('Comece pelo computador dentro de casa','#ffd23d'),2600)},{closeP:1})}
 {const _oi=openIntro;openIntro=function(){if(cineOff()||!W8s())return _oi.apply(this,arguments);playIntro(false)}}
@@ -206,7 +207,7 @@ NF.on('hub:enter',e=>{if(!e||cineOff())return;const f=NF.festToday&&NF.festToday
   c8Play([{t:4.4,look:[(p[0]+.5)*TL,(p[1]+.5)*TL-10],zoom:1.25,fx:'confete',cap:f.n+' começou! '+f.act,on:()=>sfx('unlock')}],null)}),1200)});
 /* ---------------- Diário → Memórias ---------------- */
 {const JTm=NF.journalTabs;if(JTm)JTm.mem={n:'Memórias',html:()=>{const M=(V6.D&&V6.D.prog.c8m)||[];
-  return `<div class=v6t>Cenas</div><div class=v6r><div><b>A abertura</b><small>O coração, a máquina e o jardim.</small></div><button data-a=c8v data-v=intro>VER</button></div>`+
+  return `<div class=v6t>Cenas</div><div class=v6r><div><b>A abertura</b><small>O coração, a máquina e a fazenda.</small></div><button data-a=c8v data-v=intro>VER</button></div>`+
    M.map((m,i)=>`<div class=v6r><div><b>${esc(m.t)}</b><small>${esc(m.P[0].slice(0,74))}${m.P[0].length>74?'…':''}</small></div><button data-a=c8v data-v=${i}>VER</button></div>`).join('')+
    (M.length?'':'<p class=v6s>As cenas da história aparecem aqui depois de vistas.</p>')},
  acts:{c8v:v=>{pClose();setTimeout(()=>{if(v==='intro'){playIntro(true);return}const m=((V6.D&&V6.D.prog.c8m)||[])[+v];if(m)c8Play(dlgScenes(m.t,m.P,m.c),null)},150)}}}}
