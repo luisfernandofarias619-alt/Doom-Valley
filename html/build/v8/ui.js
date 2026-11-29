@@ -46,7 +46,7 @@ function tsDraw(dt){tsInit();const g=TSC.g,t=(TSC.t+=dt);g.imageSmoothingEnabled
 /* dicas com teclas desenhadas na tela de título (e sem o Nick em cima dos botões) */
 function titleHint(){const t1=document.querySelector('#nx-title h1');if(t1&&t1.textContent!=='Doom Valley')t1.textContent='Doom Valley';const L0=document.querySelector('#dvload>div');if(L0&&L0.textContent==='DOOM VALLEY')L0.textContent='Doom Valley';
  const h=document.querySelector('#nx-title .hint');if(!h||h.dataset.v8)return;h.dataset.v8=1;
- h.innerHTML=isTouch?'Arraste para mover · toque nos botões da direita para agir':'<span class="dvk w"></span><span class="dvk a"></span><span class="dvk s"></span><span class="dvk d"></span> anda &nbsp; <span class="dvk b">E</span> interage &nbsp; <span class="dvk space"></span> rola<br><span class="dvk b">F</span> apara &nbsp; <span class="dvk b">Q</span> usa item &nbsp; <span class="dvk esc"></span> pausa';}
+ h.innerHTML=isTouch?'Arraste para mover · toque nos botões da direita para agir':'<span class="dvk w"></span><span class="dvk a"></span><span class="dvk s"></span><span class="dvk d"></span> anda &nbsp; <span class="dvk b">E</span> interage &nbsp; <span class="dvk space"></span> rola<br><span class="dvk b">Q</span> usa item &nbsp; <span class="dvk esc"></span> pausa';}
 {let n=0;const iv=setInterval(()=>{safe(titleHint);if(++n>40)clearInterval(iv)},250)}
 /* atalhos 1/2/3 (e setas + Enter) na escolha de evolução */
 {let sel=-1;window.addEventListener('keydown',e=>{const m=document.getElementById('level-up-modal');if(!m||m.style.display!=='flex')return;const cards=[...m.querySelectorAll('.upgrade-card')];if(!cards.length)return;
@@ -66,4 +66,11 @@ Free Basic Pixel Art Asset Pack, de Brakkosaur (brakkosaur.itch.io): moradores, 
 Pixel Gnome Animated NPC Pack (amostra), de Pixel Gnome: Ossian e a gnoma da praça.<br>
 Wild Life · Free Animated Animal Sprite Pack: esquilo, tartaruga e pássaro.<br>
 Fantasy UI Borders, de Kenney (kenney.nl, CC0): molduras da interface.<br>
-Fontes sob a SIL Open Font License 1.1: Pixelify Sans (The Pixelify Sans Project Authors) e Jacquard 24 (The Soft Type Project Authors).</p>`;return i<0?s+P:s.slice(0,i)+P+s.slice(i)}}
+Fontes sob a SIL Open Font License 1.1: Pixelify Sans (The Pixelify Sans Project Authors) e Jacquard 24 (The Soft Type Project Authors).</p>
+<p class=m><b>v8.1 · terreno, casas, móveis, Nick, Tesseract e Mater Oculorum</b><br>
+MATER OCULORUM: arte e animações "Spider Boss + Scenario + Hero", de João Gabardo (joaozitocreations), usadas com autorização do autor.<br>
+Pixel Farm Tileset, de reodesuxz: grama, flores, terra, areia e adereços da fazenda.<br>
+Cozy Town (versão gratuita): casa e bigorna da Ferraria.<br>
+Reclaim! asset pack, de belillart e angeldustjdr: tanques, consoles e maca do Laboratório e a forja da Ferraria.<br>
+Free Basic Pixel Art Asset Pack, de Brakkosaur: também o corpo do Nick, os móveis, as paredes e telhados das casas e o calçamento.<br>
+Deco (fonte octogonal da praça e barris): arte do criador do jogo.</p>`;return i<0?s+P:s.slice(0,i)+P+s.slice(i)}}
