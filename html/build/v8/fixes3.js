@@ -133,16 +133,7 @@ function trashPile(c,x,y,k){const s=2,P=(i,j,w,h,col)=>{c.fillStyle=col;c.fillRe
  /* papel e casca */P(-9,-2,3,2,'#c8c0a8');P(5,-1,3,1,'#c8a040');P(-1,-1,2,1,'#6a4a2a')}
 HUB.draw0.push((c,C)=>{const reg=ARN.cur&&ARN.cur.id,P=C.M.dg;if(!P||!P.length||C.M.dgDay!==hday())return;for(const p of P){if(!trashy(reg,C.M,p))continue;const[x,y]=tAt(p[0],p[1]);trashPile(c,x,y+4,p[0]+p[1])}});
 
-/* ---------- 9) pesca clara ---------- */
-const FGT={wait:['Esperando o peixe morder...','Não aperte ainda. Quando ele morder, a tela avisa.'],
- bite:['MORDEU! Fisgue agora!','Toque, clique, Espaço ou E.'],
- game:['Puxando!','Segure para subir a faixa verde, solte para descer. Mantenha o peixe dentro dela até a barra da direita encher.']};
-{const _fp=fgPress;fgPress=function(v){if(v&&FG&&FG.ph==='wait'){const lv=document.getElementById('fgLv');if(lv)lv.textContent='Calma... espere morder.';return}return _fp.apply(this,arguments)}}
-{const _fl=fgLoop;fgLoop=function(now){const g=FG;if(g){if(g.ph==='bite'&&!g.v8b){g.v8b=1;g.t=Math.max(g.t,1.6);if(navigator.vibrate)try{navigator.vibrate([60,40,60])}catch(e){}}
-  if(g.ph==='game'&&!g.v8g){g.v8g=1;g.zh=Math.max(g.zh,.27)}
-  if(g.v8ph!==g.ph&&fgEl){g.v8ph=g.ph;const T=FGT[g.ph]||FGT.wait,h=fgEl.querySelector('#fgT'),sm=fgEl.querySelector('small');if(h)h.textContent=T[0];if(sm)sm.textContent=T[1];const lv=fgEl.querySelector('#fgLv');if(lv&&g.ph==='wait')lv.textContent=''}}
- return _fl.apply(this,arguments)}}
-
+/* ---------- 9) pesca: substituída na v8.2 pela pesca nova (fish.js) ---------- */
 /* ---------- 10) câmera com folga na borda + mata além do mapa ---------- */
 {const _cu=camUpd;camUpd=function(dt,snap){const r=_cu.apply(this,arguments);const A=ARN.cur;if(!A||A.inf||V6.scn!=='garden')return r;const R=HRG[A.id];if(A.id!=='jardim'&&(!R||!R.out))return r;
  const z=CAM.z||1,vw=VW/z,vh=VH/z,mx=Math.min(vw*.22,190),my=Math.min(vh*.24,130);let nx=CAM.x,ny=CAM.y;const sx=player.x-nx,sy=player.y-ny;
