@@ -2,7 +2,7 @@
    v8img(c,id,anim,i,x,y,s,o): o = {sm: suavizar (pintura) / false = pixel nítido, al, add (aditivo), rot, fx (-1 espelha), sx, sy}.
    v8fx(anim,x,y,o): efeito animado no mundo; o = {s, fps, rot, add, al, follow(objeto com x,y), ox, oy, top (desenha por cima)}. */
 function v8img(c,id,anim,i,x,y,s,o){const T=ATL[id],im=atl(id);if(!T||!im)return false;const L=T[anim];if(!L||!L.length)return false;
- const f=L[((i%L.length)+L.length)%L.length];o=o||{};c.save();c.imageSmoothingEnabled=o.sm!==false;if(o.al!==undefined)c.globalAlpha*=o.al;if(o.add)c.globalCompositeOperation='lighter';
+ i=Math.floor(i)||0;const f=L[((i%L.length)+L.length)%L.length];o=o||{};c.save();c.imageSmoothingEnabled=o.sm!==false;if(o.al!==undefined)c.globalAlpha*=o.al;if(o.add)c.globalCompositeOperation='lighter';
  c.translate(x,y);if(o.rot)c.rotate(o.rot);c.scale(s*(o.fx<0?-1:1)*(o.sx||1),s*(o.sy||1));c.drawImage(im,f[0],f[1],f[2],f[3],-f[4],-f[5],f[2],f[3]);c.restore();return true}
 const v8n=(id,anim)=>{const T=ATL[id];return T&&T[anim]?T[anim].length:0};
 const V8FX=[];
