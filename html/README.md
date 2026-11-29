@@ -1,9 +1,26 @@
-# DOOM VALLEY — versão HTML 8.2
+# DOOM VALLEY — versão HTML 8.4
 
 `doom-valley.html` é o jogo completo num arquivo só (abre direto no navegador, inclusive no celular).
 Ele é montado a partir do HTML 7.3 enviado pelo criador, que fica preservado sem alterações em
 `source/doom-valley_v7.3.html`. Nada do jogo original foi apagado: a v8 entra como camadas novas
 dentro do motor (o mesmo jeito que as versões 7.1, 7.2 e 7.3 foram feitas).
+
+## O que mudou na 8.4
+
+| Pedido | O que foi feito |
+|---|---|
+| Grade livre estilo Stardew Valley, só na fazenda, com espaço maior | A lavoura fixa 9×6 e o pátio de máquinas saíram do Jardim. Um portão na cerca da direita leva à **Fazenda**: área própria de 40×28 ladrilhos (mais de 800 livres, contra 54). Cada ladrilho é livre: limpar mato, pedra, tronco e toco (foice, picareta, machado; ferramentas melhores batem mais forte), arar, plantar, regar, adubar e colher; colocar máquinas, aspersores, espantalho, para-raios, coletor, árvores frutíferas, cercas (as peças se emendam) e caminhos de pedra em qualquer ladrilho. O ladrilho à frente do Nick mostra a prévia: verde cabe, vermelho não. AÇÃO em algo colocado usa ou recolhe. |
+| Saves antigos | A lavoura (com as plantas, adubos e aspersores) e as máquinas do pátio aparecem na fazenda no mesmo arranjo. |
+| Extras | Poço que enche o regador, caixa de envio na entrada, lagoa com peixes, mato que volta a crescer devagar, tutorial em cutscene na primeira visita. Cercas e caminhos: 5 madeira ou 5 pedra (oficina ou direto no item ativo). A melhoria da casa que dava lugares no pátio agora é uma cisterna: o regador amanhece cheio. |
+
+## O que mudou na 8.3
+
+| Pedido | O que foi feito |
+|---|---|
+| Contar a história com imagens, não com o painel de texto do começo | Abertura em cutscene: monitor cardíaco no escuro, o N.E.X.U.S. montando o Nick pixel a pixel e a câmera mostrando jardim, casa, portal e portão da Cidade. As cenas da história (que eram painéis) viram cutscenes com caixa de fala; as da Ponte ganharam imagens (gráfico da Lune, rachadura, arco acendendo, sala branca). Diário → Memórias revê tudo. A opção de cinemáticas desligadas volta ao jeito antigo. |
+| Estações com mudanças visuais e coisas únicas | Cartão animado no começo de cada estação, com a festa e o que plantar. Pétalas na primavera, borboletas no verão e folhas no outono (só com tempo bom). Na praça: jardineiras de flores (primavera), girassóis (verão), feno e abóboras (outono), bonecos de neve e luzinhas piscando nos beirais à noite (inverno). |
+| Eventos nas estações | No dia de festa, a câmera mostra a barraca com confete na primeira chegada. Três eventos diários novos: Torneio no Café, Boliche na praça (outono) e Rinque na praça (inverno). |
+| Eventos de minigames | Jogo da Velha (mesa do Café todo dia; torneio de 3 adversários na Festa das Flores), Boliche de Abóboras (Feira da Colheita) e Hóquei no Gelo (Festival do Gelo), com arte do pacote de Aleksandr Makarov. Prêmio uma vez por festa/evento; dá para jogar de novo por diversão. |
 
 ## O que mudou na 8.2
 
@@ -13,6 +30,7 @@ dentro do motor (o mesmo jeito que as versões 7.1, 7.2 e 7.3 foram feitas).
 | Fazenda com Pixel Farm ou Cozy | Lavouras e solo do Pixel Farm; batata, couve, Repolho-cristal, Alho-negro e beterraba do Cozy Farming Crops reduzidas a 16 px. |
 | Interiores em todas as casas | Casa do Augusto, Casa da Celeste, Casa do Brutus e Cabana da Iara com porta, móveis e objetos que contam algo do dono. |
 | Chefes mais fáceis | Demônio-Lodo (força 3, estranheza 1, abre desde o começo) e Guardião de Gelo (força 4, estranheza 2, abre depois do Rhino), arte de chierit (CC-BY 4.0). Primeiro bloco de 4: Demônio-Lodo e Rhino (fracos), Guardião de Gelo (médio), Drácula (difícil). |
+| Segundo bloco de chefes | Golem Meca-Pedra (Kronovi-, força 5 · estranheza 4 = 11) e Cavaleiro de Cristal (Brother Daniel, 6 · 4 = 12) como os fracos, Vesperon (13) médio e Oculus (16) difícil. Cadeia: Rhino → Guardião → Drácula → Golem → Cavaleiro → Vesperon → Oculus → Mater → Anomalia → Espelho; quem já venceu o chefe de um mundo continua com ele aberto. |
 | Teo → Brutus | Ferreiro renomeado, com falas brutas e curtas. |
 | Números no Vesperon | `html/build/vesp_clean.py` apaga os números de pose da folha; o build troca a imagem. |
 | Aranha | Ganhou nota força 6 · estranheza 7 (pontuação 16,5, entre o Oculus e a Anomalia). Sem ela, o portão e a lista de mundos quebravam. |
@@ -43,13 +61,14 @@ python3 -I html/build/assets_v81.py <pacotes> out/atlas      # atlas v8w: terren
 python3 -I html/build/assets_spider.py <pacotes> out/atlas   # atlas v8sp: Mater Oculorum
 python3 -I html/build/assets_fish.py <pacotes> out/atlas     # atlas v8fi: pesca
 python3 -I html/build/assets_bosses.py <pacotes> out/atlas   # atlas v8b2: Demônio-Lodo e Guardião de Gelo
+python3 -I html/build/assets_minigames.py <pacotes> out/atlas   # atlas v8mg: Jogo da Velha, Boliche, Hóquei
 mkdir -p out/atlas/fix && python3 -I html/build/vesp_clean.py html/source/doom-valley_v7.3.html out/atlas/fix/vesp.webp
 python3 -I html/build/ui_assets.py <pacotes> <fontes_fontsource> out/ui     # @fontsource/pixelify-sans e @fontsource/jacquard-24 (npm)
 python3 -I html/build/build.py html/source/doom-valley_v7.3.html out/atlas html/doom-valley.html out/ui
 ```
 
 O código novo fica em `html/build/v8/` (`core.js`, `oculus.js`, `fixes.js`, `fixes2.js`, `fixes3.js`, `ui.js`, `ui.css`,
-`hub.js`, `fp.js`, `fp2.js`, `spider.js`, `world.js`).
+`hub.js`, `fp.js`, `fp2.js`, `spider.js`, `world.js`, `fish.js`, `farm.js`, `interiors.js`, `bosses2.js`, `seasons.js`, `minigames.js`, `farm8.js`).
 
 ## Licenças dos assets usados
 
@@ -67,11 +86,16 @@ O código novo fica em `html/build/v8/` (`core.js`, `oculus.js`, `fixes.js`, `fi
 | Wild Life, Free Animated Animal Sprite Pack | esquilo, tartaruga, pássaro | comercial ok; proíbe IA e NFT |
 | Fantasy UI Borders, Kenney | molduras | CC0 |
 | Boss: Demon Slime FREE e Frost Guardian FREE, chierit | Demônio-Lodo e Guardião de Gelo | CC-BY 4.0, **crédito obrigatório** |
+| Boss: Mecha-Stone Golem [FREE], Kronovi- | Golem Meca-Pedra | comercial ok, crédito apreciado, sem revenda |
+| Crystal Knight, Brother Daniel | Cavaleiro de Cristal | uso liberado com **crédito** |
 | Cozy Fishing UI (demo), dobo_ui | pesca | comercial ok; proíbe revenda, NFT e treino de IA |
 | Cozy Farming Crops (gratuito) | batata, couve, repolho, alho, beterraba | comercial ok |
+| minigames (AllGames), Aleksandr Makarov | Jogo da Velha, Boliche de Abóboras, Hóquei no Gelo | comercial ok, pode modificar; sem redistribuir os arquivos; **crédito obrigatório** |
 | Pixelify Sans, Jacquard 24 | fontes | SIL OFL 1.1 |
 
 Não usados: **Modern Interiors Free (LimeZu)**, porque a licença da versão grátis proíbe uso comercial. Ainda não
-entraram (licença ok, falta de tempo ou de lugar certo): Mecha-stone Golem e Crystal Knight (próximos chefes), Modern Convenience Store (arte em alta resolução, não pixel art), Kenney Board
+entraram (licença ok, falta de tempo ou de lugar certo): Modern Convenience Store (arte em alta resolução, não pixel art), Kenney Board
 Game Info, World of Solaria (vaca), Pixel Lands (o Nick usa o Brakkosaur para combinar com os moradores), o jardim
-isométrico (outra projeção), `magic/purple`, `Objects/traps` e os VFX soltos.
+isométrico (outra projeção), `magic/purple`, `Objects/traps` e os VFX soltos. Na fila para as próximas versões: pacotes
+de SnowHex (Pixel Plains, interiores, móveis, abóboras, animações, Fire Zone, Harvest Summer e ferramentas; uso comercial
+liberado, crédito a SnowHex).

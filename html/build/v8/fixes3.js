@@ -135,7 +135,7 @@ HUB.draw0.push((c,C)=>{const reg=ARN.cur&&ARN.cur.id,P=C.M.dg;if(!P||!P.length||
 
 /* ---------- 9) pesca: substituída na v8.2 pela pesca nova (fish.js) ---------- */
 /* ---------- 10) câmera com folga na borda + mata além do mapa ---------- */
-{const _cu=camUpd;camUpd=function(dt,snap){const r=_cu.apply(this,arguments);const A=ARN.cur;if(!A||A.inf||V6.scn!=='garden')return r;const R=HRG[A.id];if(A.id!=='jardim'&&(!R||!R.out))return r;
+{const _cu=camUpd;camUpd=function(dt,snap){const r=_cu.apply(this,arguments);if(CAM.look)return r;const A=ARN.cur;if(!A||A.inf||V6.scn!=='garden')return r;const R=HRG[A.id];if(A.id!=='jardim'&&(!R||!R.out))return r;
  const z=CAM.z||1,vw=VW/z,vh=VH/z,mx=Math.min(vw*.22,190),my=Math.min(vh*.24,130);let nx=CAM.x,ny=CAM.y;const sx=player.x-nx,sy=player.y-ny;
  if(vw<width){if(sx<vw*.3)nx=player.x-vw*.3;else if(sx>vw*.7)nx=player.x-vw*.7;nx=cl(nx,-mx,width-vw+mx)}
  if(vh<height){if(sy<vh*.32)ny=player.y-vh*.32;else if(sy>vh*.66)ny=player.y-vh*.66;ny=cl(ny,-my,height-vh+my)}
