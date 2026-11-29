@@ -115,3 +115,5 @@ body.v8jd #hubjrn{display:none!important}
 #fishg small{font:12px/1.5 system-ui!important;color:var(--dv-text)!important;display:block;min-height:3em}
 #fishg #fgLv{font:700 13px 'DVPixel',monospace!important}
 #fishg #fgX{border-radius:0!important;border:0!important;border-style:solid!important;border-width:8px!important;border-image:var(--dv-btn2) 4 fill / 8px stretch!important;background:transparent!important;font:700 12px 'DVPixel',monospace!important}
+/* v8.2: pesca nova */
+#fish8 #fish8x{border-radius:0;border:0;border-style:solid;border-width:8px;border-image:var(--dv-btn2) 4 fill / 8px stretch;background:transparent;color:var(--dv-text);font:700 12px 'DVPixel',monospace;letter-spacing:.06em;cursor:pointer}

@@ -156,5 +156,39 @@ ys, xs = np.nonzero(u); bx = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)
 for f in fr: A.add('dfount', f.crop(bx), anchor=(.5, .86))
 for i in range(4): A.add('dbarrel', reg(load(os.path.join(DECO, 'Barrel_%d.png' % i)), (0, 0, 160, 160)), **bot)
 
+
+# ---------- 9) fazenda: solo, cerca e lavouras (Pixel Farm; Cozy Farming Crops reduzidas a 16 px para as que faltam) ----------
+from atlas import hue_shift
+for n, k in (('soil_plain_dry', 'sl_pd'), ('soil_plain_wet', 'sl_pw'), ('soil_tilled_dry', 'sl_td'), ('soil_tilled_wet', 'sl_tw')):
+    A.add(k, load(os.path.join(PF, 'soil', n + '.png')), ax=0, ay=0)
+for n, k in (('fence_horizontal', 'fh'), ('fence_vertical', 'fv'), ('fence_post', 'fp')):
+    A.add(k, load(os.path.join(PF, 'fences', n + '.png')), ax=0, ay=0)
+for s in range(1, 5):
+    A.add('cr_carrot_ice', hue_shift(P('crops', 'carrot_stage%d' % s), 165, sat=.7, val=1.1, only_warm=True), **bot)
+CZ = one('free-Cozy_Farming_Crops*/**/growth_process_potato_100_.png')
+CZD = os.path.dirname(CZ)
+def cozy(name):
+    sh = load(one('free-Cozy_Farming_Crops*/**/growth_process_%s_100_.png' % name))
+    fr = [sh.crop((i * 48, 0, i * 48 + 48, 48)) for i in range(4)]
+    u = np.zeros((48, 48), bool)
+    for f in fr: u |= np.array(f)[..., 3] > 40
+    ys, xs = np.nonzero(u); bx = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)
+    k = 15 / max(bx[2] - bx[0], bx[3] - bx[1])
+    out = []
+    for f in fr:
+        c = f.crop(bx); c = c.resize((max(1, round(c.width * k)), max(1, round(c.height * k))), Image.BOX)
+        a = np.array(c); a[..., 3] = np.where(a[..., 3] > 90, 255, 0)
+        rgb = Image.fromarray(a[..., :3]).quantize(colors=12, method=Image.Quantize.MEDIANCUT).convert('RGB')
+        c = tone(Image.fromarray(np.dstack([np.array(rgb), a[..., 3]]).astype(np.uint8), 'RGBA'), 1.08, 1.35)   # Cozy é mais apagado que o Pixel Farm
+        t = Image.new('RGBA', (16, 16), (0, 0, 0, 0)); t.alpha_composite(c, ((16 - c.width) // 2, 16 - c.height)); out.append(t)
+    return out
+for name, key in (('potato', 'cz_potato'), ('lattuce', 'cz_lettuce'), ('onion', 'cz_onion')):
+    fr = cozy(name)
+    for f in fr: A.add(key, f, **bot)
+    if name == 'lattuce':
+        for f in fr: A.add('cz_lettuce_ice', hue_shift(f, 85, sat=.6, val=1.15), **bot)
+    if name == 'onion':
+        for f in fr: A.add('cz_onion_dark', hue_shift(f, 260, sat=.5, val=.45, only_warm=True), **bot)
+        for f in fr: A.add('cz_onion_red', hue_shift(f, 320, sat=1.4, val=.85, only_warm=True), **bot)
 A.save(OUT)
 print('ok v8w', len(A.items) if hasattr(A, 'items') else '')

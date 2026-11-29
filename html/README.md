@@ -1,9 +1,21 @@
-# DOOM VALLEY — versão HTML 8.1
+# DOOM VALLEY — versão HTML 8.2
 
 `doom-valley.html` é o jogo completo num arquivo só (abre direto no navegador, inclusive no celular).
 Ele é montado a partir do HTML 7.3 enviado pelo criador, que fica preservado sem alterações em
 `source/doom-valley_v7.3.html`. Nada do jogo original foi apagado: a v8 entra como camadas novas
 dentro do motor (o mesmo jeito que as versões 7.1, 7.2 e 7.3 foram feitas).
+
+## O que mudou na 8.2
+
+| Pedido | O que foi feito |
+|---|---|
+| Pesca horrível | Minigame clássico com o Cozy Fishing UI (dobo_ui): cano d'água com o peixe visível, faixa de captura que você empurra segurando, barra de progresso, carretilha e cartão do peixe pescado. |
+| Fazenda com Pixel Farm ou Cozy | Lavouras e solo do Pixel Farm; batata, couve, Repolho-cristal, Alho-negro e beterraba do Cozy Farming Crops reduzidas a 16 px. |
+| Interiores em todas as casas | Casa do Augusto, Casa da Celeste, Casa do Brutus e Cabana da Iara com porta, móveis e objetos que contam algo do dono. |
+| Chefes mais fáceis | Demônio-Lodo (força 3, estranheza 1, abre desde o começo) e Guardião de Gelo (força 4, estranheza 2, abre depois do Rhino), arte de chierit (CC-BY 4.0). Primeiro bloco de 4: Demônio-Lodo e Rhino (fracos), Guardião de Gelo (médio), Drácula (difícil). |
+| Teo → Brutus | Ferreiro renomeado, com falas brutas e curtas. |
+| Números no Vesperon | `html/build/vesp_clean.py` apaga os números de pose da folha; o build troca a imagem. |
+| Aranha | Ganhou nota força 6 · estranheza 7 (pontuação 16,5, entre o Oculus e a Anomalia). Sem ela, o portão e a lista de mundos quebravam. |
 
 ## O que mudou na 8.1 (coletânea de erros + pedidos do criador)
 
@@ -29,6 +41,9 @@ python3 -I html/build/ilu_norm.py html/source/doom-valley_v7.3.html out/atlas/il
 python3 -I html/build/assets_v8.py <pacotes> out/oculus out/atlas
 python3 -I html/build/assets_v81.py <pacotes> out/atlas      # atlas v8w: terreno, casas, móveis, Nick
 python3 -I html/build/assets_spider.py <pacotes> out/atlas   # atlas v8sp: Mater Oculorum
+python3 -I html/build/assets_fish.py <pacotes> out/atlas     # atlas v8fi: pesca
+python3 -I html/build/assets_bosses.py <pacotes> out/atlas   # atlas v8b2: Demônio-Lodo e Guardião de Gelo
+mkdir -p out/atlas/fix && python3 -I html/build/vesp_clean.py html/source/doom-valley_v7.3.html out/atlas/fix/vesp.webp
 python3 -I html/build/ui_assets.py <pacotes> <fontes_fontsource> out/ui     # @fontsource/pixelify-sans e @fontsource/jacquard-24 (npm)
 python3 -I html/build/build.py html/source/doom-valley_v7.3.html out/atlas html/doom-valley.html out/ui
 ```
@@ -40,7 +55,8 @@ O código novo fica em `html/build/v8/` (`core.js`, `oculus.js`, `fixes.js`, `fi
 
 | Pacote | Uso no jogo | Licença |
 |---|---|---|
-| Folhas do OCULUS ILLUMINATUS e pasta Deco (criador do jogo) | Oculus, tileset do Templo, fonte octogonal da praça, barris | material do criador |
+| Folhas do OCULUS ILLUMINATUS (criador do jogo) | Oculus, tileset do Templo | material do criador |
+| Pasta Deco (Objects/decoration) | fonte octogonal da praça, barris | autoria sendo confirmada pelo criador; uso liberado por ele |
 | Spider Boss + Scenario + Hero, João Gabardo (joaozitocreations) | Mater Oculorum, barra de vida dela, projétil | autorizado ao criador por e-mail, **crédito obrigatório** (está em Opções → Sobre) |
 | Super Pixel Effects Gigapack (Free), Will Tice / unTied Games | impactos, explosões, raios, brilhos, símbolos | comercial ok, **crédito obrigatório** |
 | Free Basic Pixel Art Asset Pack, Brakkosaur | moradores, retratos, árvores, corpo do Nick, móveis, casas, calçamento, teclas | comercial ok, sem revenda |
@@ -50,9 +66,12 @@ O código novo fica em `html/build/v8/` (`core.js`, `oculus.js`, `fixes.js`, `fi
 | Pixel Gnome Animated NPC Pack (amostra) | Ossian e a gnoma da praça | comercial ok; proíbe treino de IA e NFT |
 | Wild Life, Free Animated Animal Sprite Pack | esquilo, tartaruga, pássaro | comercial ok; proíbe IA e NFT |
 | Fantasy UI Borders, Kenney | molduras | CC0 |
+| Boss: Demon Slime FREE e Frost Guardian FREE, chierit | Demônio-Lodo e Guardião de Gelo | CC-BY 4.0, **crédito obrigatório** |
+| Cozy Fishing UI (demo), dobo_ui | pesca | comercial ok; proíbe revenda, NFT e treino de IA |
+| Cozy Farming Crops (gratuito) | batata, couve, repolho, alho, beterraba | comercial ok |
 | Pixelify Sans, Jacquard 24 | fontes | SIL OFL 1.1 |
 
-Ainda não entraram (licença ok, falta de tempo ou de lugar certo): Cozy Farming Crops e as lavouras do Pixel Farm (as
-plantas da fazenda continuam as do jogo), Modern Convenience Store (arte em alta resolução, não pixel art), Kenney Board
+Não usados: **Modern Interiors Free (LimeZu)**, porque a licença da versão grátis proíbe uso comercial. Ainda não
+entraram (licença ok, falta de tempo ou de lugar certo): Mecha-stone Golem e Crystal Knight (próximos chefes), Modern Convenience Store (arte em alta resolução, não pixel art), Kenney Board
 Game Info, World of Solaria (vaca), Pixel Lands (o Nick usa o Brakkosaur para combinar com os moradores), o jardim
 isométrico (outra projeção), `magic/purple`, `Objects/traps` e os VFX soltos.
