@@ -13,6 +13,7 @@ dentro do motor (o mesmo jeito que as versões 7.1, 7.2 e 7.3 foram feitas).
 | Fazenda com Pixel Farm ou Cozy | Lavouras e solo do Pixel Farm; batata, couve, Repolho-cristal, Alho-negro e beterraba do Cozy Farming Crops reduzidas a 16 px. |
 | Interiores em todas as casas | Casa do Augusto, Casa da Celeste, Casa do Brutus e Cabana da Iara com porta, móveis e objetos que contam algo do dono. |
 | Chefes mais fáceis | Demônio-Lodo (força 3, estranheza 1, abre desde o começo) e Guardião de Gelo (força 4, estranheza 2, abre depois do Rhino), arte de chierit (CC-BY 4.0). Primeiro bloco de 4: Demônio-Lodo e Rhino (fracos), Guardião de Gelo (médio), Drácula (difícil). |
+| Segundo bloco de chefes | Golem Meca-Pedra (Kronovi-, força 5 · estranheza 4 = 11) e Cavaleiro de Cristal (Brother Daniel, 6 · 4 = 12) como os fracos, Vesperon (13) médio e Oculus (16) difícil. Cadeia: Rhino → Guardião → Drácula → Golem → Cavaleiro → Vesperon → Oculus → Mater → Anomalia → Espelho; quem já venceu o chefe de um mundo continua com ele aberto. |
 | Teo → Brutus | Ferreiro renomeado, com falas brutas e curtas. |
 | Números no Vesperon | `html/build/vesp_clean.py` apaga os números de pose da folha; o build troca a imagem. |
 | Aranha | Ganhou nota força 6 · estranheza 7 (pontuação 16,5, entre o Oculus e a Anomalia). Sem ela, o portão e a lista de mundos quebravam. |
@@ -67,11 +68,13 @@ O código novo fica em `html/build/v8/` (`core.js`, `oculus.js`, `fixes.js`, `fi
 | Wild Life, Free Animated Animal Sprite Pack | esquilo, tartaruga, pássaro | comercial ok; proíbe IA e NFT |
 | Fantasy UI Borders, Kenney | molduras | CC0 |
 | Boss: Demon Slime FREE e Frost Guardian FREE, chierit | Demônio-Lodo e Guardião de Gelo | CC-BY 4.0, **crédito obrigatório** |
+| Boss: Mecha-Stone Golem [FREE], Kronovi- | Golem Meca-Pedra | comercial ok, crédito apreciado, sem revenda |
+| Crystal Knight, Brother Daniel | Cavaleiro de Cristal | uso liberado com **crédito** |
 | Cozy Fishing UI (demo), dobo_ui | pesca | comercial ok; proíbe revenda, NFT e treino de IA |
 | Cozy Farming Crops (gratuito) | batata, couve, repolho, alho, beterraba | comercial ok |
 | Pixelify Sans, Jacquard 24 | fontes | SIL OFL 1.1 |
 
 Não usados: **Modern Interiors Free (LimeZu)**, porque a licença da versão grátis proíbe uso comercial. Ainda não
-entraram (licença ok, falta de tempo ou de lugar certo): Mecha-stone Golem e Crystal Knight (próximos chefes), Modern Convenience Store (arte em alta resolução, não pixel art), Kenney Board
+entraram (licença ok, falta de tempo ou de lugar certo): Modern Convenience Store (arte em alta resolução, não pixel art), Kenney Board
 Game Info, World of Solaria (vaca), Pixel Lands (o Nick usa o Brakkosaur para combinar com os moradores), o jardim
 isométrico (outra projeção), `magic/purple`, `Objects/traps` e os VFX soltos.

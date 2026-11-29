@@ -76,5 +76,7 @@ Free Basic Pixel Art Asset Pack, de Brakkosaur: também o corpo do Nick, os móv
 Pasta Deco (fonte octogonal da praça e barris): autoria sendo confirmada pelo criador do jogo.</p>
 <p class=m><b>v8.2 · pesca, fazenda, interiores e chefes novos</b><br>
 Demônio-Lodo e Guardião de Gelo: "Boss: Demon Slime FREE" e "Frost Guardian FREE", de chierit (chierit.itch.io), licença CC-BY 4.0.<br>
+Golem Meca-Pedra: "Boss: Mecha-Stone Golem [FREE]", de Kronovi-.<br>
+Cavaleiro de Cristal: "Crystal Knight", de Brother Daniel.<br>
 Pesca: Cozy Fishing UI (demo), de dobo_ui (dobo-ui.itch.io).<br>
 Fazenda: Pixel Farm Tileset (reodesuxz) e Cozy Farming Crops (versão gratuita).</p>`;return i<0?s+P:s.slice(0,i)+P+s.slice(i)}}
