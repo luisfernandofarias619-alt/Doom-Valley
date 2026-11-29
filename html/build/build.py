@@ -14,8 +14,8 @@ import sys, os, re, json, base64
 SRC, ATLAS, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 UIDIR = sys.argv[4] if len(sys.argv) > 4 else None
 HERE = os.path.dirname(os.path.abspath(__file__))
-ORDER = ['core.js', 'oculus.js', 'fixes.js', 'fixes2.js', 'ui.js', 'hub.js', 'fixes3.js', 'fish.js', 'farm.js', 'interiors.js', 'fp.js', 'spider.js', 'bosses2.js', 'fp2.js', 'world.js', 'seasons.js', 'minigames.js', 'farm8.js', 'hitbox8.js']
-VERSION = '8.5.0'
+ORDER = ['core.js', 'oculus.js', 'fixes.js', 'fixes2.js', 'ui.js', 'hub.js', 'fixes3.js', 'fish.js', 'farm.js', 'interiors.js', 'fp.js', 'spider.js', 'bosses2.js', 'fp2.js', 'world.js', 'seasons.js', 'minigames.js', 'farm8.js', 'snowhex.js', 'bars8.js', 'drac8.js', 'hitbox8.js']
+VERSION = '8.6.0'
 
 h = open(SRC, encoding='utf-8').read()
 n0 = len(h)
@@ -59,11 +59,11 @@ for aid in ids:
     blocks.append('<script type="application/x-mind-img" data-id="%s">%s</script>' % (aid, b64))
     tables[aid] = json.load(open(os.path.join(ATLAS, aid + '.json')))
     loader.append('["mind-img","%s",%d]' % (aid, len(b64)))
-credit = ('<!-- DOOM VALLEY : IMAGENS (v8.3) · folhas do OCULUS ILLUMINATUS e Deco (criador do jogo), Spider Boss (João Gabardo / joaozitocreations, autorizado), Cozy Town free, Super Pixel Effects Gigapack '
+credit = ('<!-- DOOM VALLEY : IMAGENS (v8.6) · folhas do OCULUS ILLUMINATUS e Deco (criador do jogo), Spider Boss (João Gabardo / joaozitocreations, autorizado), Cozy Town free, Super Pixel Effects Gigapack '
           '(Will Tice / unTied Games), Kenney (CC0), Brakkosaur, Pixel Farm Tileset (reodesuxz), Cozy Farming Crops, Wild Life, '
           'Pixel Gnome, Modern Convenience Store (nacl1234), Reclaim! (belilart e angeldustjdr), isometric pixel garden (@sythpixie), '
           'Cainos Pixel Art Top Down Basic, Demon Slime e Frost Guardian (chierit, CC-BY 4.0), Mecha-Stone Golem (Kronovi-), Crystal Knight (Brother Daniel), '
-          'Cozy Fishing UI (dobo_ui), minigames (Aleksandr Makarov). Uso dentro do jogo; não redistribuir separado. -->\n')
+          'Cozy Fishing UI (dobo_ui), minigames (Aleksandr Makarov), Pixel Plains (Jose Javier / SnowHex; móveis com NandooPX). Uso dentro do jogo; não redistribuir separado. -->\n')
 anchor = '<!-- DOOM VALLEY : PACOTE DE AUDIO (v6.0)'
 assert anchor in h, 'âncora do pacote de áudio não encontrada'
 h = h.replace(anchor, credit + '\n'.join(blocks) + '\n<!-- FIM DAS IMAGENS v8.0 -->\n\n' + anchor, 1)

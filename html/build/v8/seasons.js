@@ -238,7 +238,8 @@ function snowman(c,x,y){x=Math.round(x/2)*2;y=Math.round(y/2)*2;const R=(px,py,w
  R(-2,-24,1,1,'#1a1a22');R(1,-24,1,1,'#1a1a22');R(0,-22,3,1,'#ff8a3d');   // olhos e nariz de cenoura
  R(-4,-20,8,1,'#c83a3a');R(2,-19,2,3,'#a82a2a');R(-1,-16,1,1,'#1a1a22');R(-1,-13,1,1,'#1a1a22');   // cachecol e botões
  R(-4,-27,8,1,'#2a2236');R(-3,-31,6,4,'#2a2236');R(-3,-28,6,1,'#8a2a3a')}   // chapéu com faixa
-function pumpkin(c,x,y,big){const w=big?9:7,h=big?7:5,X=Math.round(x/2)*2-w,Y=Math.round(y/2)*2-h*2;
+function pumpkin(c,x,y,big){if(ATL.v8sh&&atl('v8sh')&&v8img(c,'v8sh','sh_pumpkin',big?5:7,Math.round(x/2)*2,Math.round(y/2)*2+2,GP,{sm:false}))return;   // v8.6: abóbora do SnowHex
+ const w=big?9:7,h=big?7:5,X=Math.round(x/2)*2-w,Y=Math.round(y/2)*2-h*2;
  c.fillStyle='rgba(0,0,0,.22)';c.fillRect(X-1,Y+h*2-2,w*2+2,3);
  for(let j=0;j<h;j++){const ins=(j===0||j===h-1)?2:0;c.fillStyle=j<h/2?'#f0902a':'#d26c18';c.fillRect(X+ins,Y+j*2,w*2-ins*2,2)}
  c.fillStyle='#b4520e';for(let i=3;i<w*2-2;i+=big?5:4)c.fillRect(X+i,Y+2,1,h*2-4);c.fillStyle='#ffc884';c.fillRect(X+3,Y+2,3,2);
@@ -253,8 +254,10 @@ function planter(c,x,y,sd,sun){x=Math.round(x/2)*2;y=Math.round(y/2)*2;const F=[
 gw8('cidade',M=>{const s=hSeason(),deco=(x,y,dr,solid)=>{mObj(M,{k:'deco',x:(x+.5)*TL,y:(y+1)*TL-2,dr});if(solid)mSolid(M,x,y,1,1)};
  const CORN=[[20,16],[40,16],[20,28],[40,28]],DOOR=[[19,9],[23,9],[37,9],[41,9]];   // cantos da praça e os dois lados das portas da Prefeitura e do Café
  if(s===0||s===1)CORN.concat(DOOR).forEach(([x,y],i)=>deco(x,y,(c,q)=>planter(c,q.x,q.y,i,s===1),1));
- if(s===2){CORN.forEach(([x,y],i)=>deco(x,y,(c,q)=>{if(W8s())v8img(c,'v8w',i%2?'pf_hay_bale':'pf_haystack',0,Math.round(q.x),Math.round(q.y),GP,{sm:false});pumpkin(c,q.x+(i%2?-13:13),q.y+3,0)},1));
-  DOOR.forEach(([x,y],i)=>deco(x,y,(c,q)=>{pumpkin(c,q.x-3,q.y,1);if(i%2)pumpkin(c,q.x+10,q.y+3,0)},1))}
+ if(s===2){const SH=(c,an,i,x,y)=>ATL.v8sh&&atl('v8sh')&&v8img(c,'v8sh',an,i,Math.round(x/2)*2,Math.round(y/2)*2,GP,{sm:false});   // v8.6: caixote e placa de abóbora (SnowHex)
+  CORN.forEach(([x,y],i)=>deco(x,y,(c,q)=>{if(i%2)SH(c,'sh_pcrate',i%3,q.x+(i<2?-16:16),q.y+2);if(W8s())v8img(c,'v8w',i%2?'pf_hay_bale':'pf_haystack',0,Math.round(q.x),Math.round(q.y),GP,{sm:false});pumpkin(c,q.x+(i%2?-13:13),q.y+3,0)},1));
+  DOOR.forEach(([x,y],i)=>deco(x,y,(c,q)=>{pumpkin(c,q.x-3,q.y,1);if(i%2)pumpkin(c,q.x+10,q.y+3,0)},1));
+  deco(13,12,(c,q)=>{if(!SH(c,'sh_psign',1,q.x-6,q.y))return;SH(c,'sh_pcrate',2,q.x+14,q.y+2);pumpkin(c,q.x-22,q.y+3,0)},1)}   // placa e caixote de abóbora na porta do Armazém (11,12)
  if(s===3){for(const[x,y]of CORN)deco(x,y,(c,q)=>snowman(c,q.x,q.y),1);
   const B=[];for(const o of M.obj){if(o.k!=='bld'||!o.so||o.k8==='ferr')continue;const[bx,by,bw,bh]=o.so,ey=(by+bh)*TL-Math.round(bh*16*.5)*HPX+4,n=Math.max(4,bw*3);
    for(let i=0;i<n;i++){const u=i/(n-1);B.push([Math.round(bx*TL+10+u*(bw*TL-20)),Math.round(ey+Math.sin(u*Math.PI*(bw>4?2:1))*4),i%4])}
