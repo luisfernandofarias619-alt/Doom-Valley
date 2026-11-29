@@ -73,4 +73,8 @@ Pixel Farm Tileset, de reodesuxz: grama, flores, terra, areia e adereços da faz
 Cozy Town (versão gratuita): casa e bigorna da Ferraria.<br>
 Reclaim! asset pack, de belillart e angeldustjdr: tanques, consoles e maca do Laboratório e a forja da Ferraria.<br>
 Free Basic Pixel Art Asset Pack, de Brakkosaur: também o corpo do Nick, os móveis, as paredes e telhados das casas e o calçamento.<br>
-Pasta Deco (fonte octogonal da praça e barris): autoria sendo confirmada pelo criador do jogo.</p>`;return i<0?s+P:s.slice(0,i)+P+s.slice(i)}}
+Pasta Deco (fonte octogonal da praça e barris): autoria sendo confirmada pelo criador do jogo.</p>
+<p class=m><b>v8.2 · pesca, fazenda, interiores e chefes novos</b><br>
+Demônio-Lodo e Guardião de Gelo: "Boss: Demon Slime FREE" e "Frost Guardian FREE", de chierit (chierit.itch.io), licença CC-BY 4.0.<br>
+Pesca: Cozy Fishing UI (demo), de dobo_ui (dobo-ui.itch.io).<br>
+Fazenda: Pixel Farm Tileset (reodesuxz) e Cozy Farming Crops (versão gratuita).</p>`;return i<0?s+P:s.slice(0,i)+P+s.slice(i)}}
