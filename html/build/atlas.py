@@ -22,6 +22,54 @@ def crop(img, rect):
     return img.crop((x, y, x + w, y + h))
 
 
+def own_crop(img, rect, ext=0, thr=40, pad=48, frac=.4):
+    """Recorta só o objeto do retângulo (x, y, w, h), para folhas em que os desenhos encostam uns nos outros (v8.5).
+    Entram os componentes conectados (alfa > thr) com pelo menos frac dos pixels dentro do retângulo, mais o maior deles;
+    pedaço de vizinho que cai dentro do recorte é apagado (sem lasca) e o objeto pode passar até ext px da borda (sem
+    corte). O halo fraco (alfa <= thr) só fica colado ao objeto (2 px)."""
+    x, y, w, h = rect
+    X0, Y0 = max(0, x - pad), max(0, y - pad)
+    X1, Y1 = min(img.width, x + w + pad), min(img.height, y + h + pad)
+    A = np.array(img.crop((X0, Y0, X1, Y1)).convert('RGBA'))
+    al = A[..., 3]
+    m = al > thr
+    H, W = m.shape
+    lab = np.zeros((H, W), np.int32)
+    n = 0
+    for sy, sx in zip(*np.nonzero(m)):
+        if lab[sy, sx]:
+            continue
+        n += 1
+        lab[sy, sx] = n
+        st = [(sy, sx)]
+        while st:
+            cy, cx = st.pop()
+            for ny in (cy - 1, cy, cy + 1):
+                if 0 <= ny < H:
+                    for nx in (cx - 1, cx, cx + 1):
+                        if 0 <= nx < W and m[ny, nx] and not lab[ny, nx]:
+                            lab[ny, nx] = n
+                            st.append((ny, nx))
+    rx, ry = x - X0, y - Y0
+    tot = np.bincount(lab.ravel(), minlength=n + 1)
+    ins = np.bincount(lab[ry:ry + h, rx:rx + w].ravel(), minlength=n + 1)
+    ins[0] = 0
+    keep = {i for i in range(1, n + 1) if ins[i] and ins[i] >= frac * tot[i]}
+    if ins.any():
+        keep.add(int(ins.argmax()))
+    km = np.isin(lab, sorted(keep))
+    g = km.copy()
+    for _ in range(2):
+        g2 = g.copy()
+        g2[1:] |= g[:-1]; g2[:-1] |= g[1:]; g2[:, 1:] |= g[:, :-1]; g2[:, :-1] |= g[:, 1:]
+        g = g2
+    g &= ~(m & ~km)
+    A[..., 3] = np.where(g, al, 0)
+    ex0, ey0 = max(0, rx - ext), max(0, ry - ext)
+    ex1, ey1 = min(W, rx + w + ext), min(H, ry + h + ext)
+    return Image.fromarray(A[ey0:ey1, ex0:ex1], 'RGBA')
+
+
 def trim(img, pad=1, thr=8):
     a = np.array(img)[..., 3]
     ys, xs = np.nonzero(a > thr)

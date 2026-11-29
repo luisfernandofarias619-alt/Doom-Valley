@@ -1,9 +1,20 @@
-# DOOM VALLEY — versão HTML 8.4
+# DOOM VALLEY — versão HTML 8.5
 
 `doom-valley.html` é o jogo completo num arquivo só (abre direto no navegador, inclusive no celular).
 Ele é montado a partir do HTML 7.3 enviado pelo criador, que fica preservado sem alterações em
 `source/doom-valley_v7.3.html`. Nada do jogo original foi apagado: a v8 entra como camadas novas
 dentro do motor (o mesmo jeito que as versões 7.1, 7.2 e 7.3 foram feitas).
+
+## O que mudou na 8.5
+
+| Pedido | O que foi feito |
+|---|---|
+| "O Jardim deveria ser a fazenda; Jardim é o nome da cidade (Novo Jardim)" | A base do Nick agora se chama **Fazenda** e é ela que tem a grade livre: a área da casa ficou 1000 px mais larga para a direita e, ao lado dos canteiros, há 40×28 ladrilhos para limpar, arar, plantar e colocar máquinas, aspersores, árvores, cercas e caminhos. Poço no fundo; a bica continua na entrada. A região separada e o portão da 8.4 saíram. A cidade passou a se chamar **Novo Jardim** nos textos, no mapa e na tela de entrada. |
+| Saves | A lavoura 9×6 e o pátio de máquinas antigos aparecem no mesmo lugar de antes; o que foi feito na fazenda da 8.4 vem junto (o que caía em cima dos canteiros vai para o ladrilho livre mais perto). |
+| Hitbox (prints) | Colisão medida pelo próprio desenho: cada móvel, adereço e enfeite de chão é desenhado fora da tela quando o mapa nasce, e os ladrilhos tocados pela parte de baixo viram sólidos. Camas inteiras, cadeiras dos lados e de baixo das mesas, cadeira da escrivaninha, fogão, geladeira, tanques, balde, carrinho e caixotes. A fonte octogonal da praça bloqueia a base inteira, e os bancos em volta dela ficaram simétricos, com passagem dos dois lados (antes o banco da direita quase encostava na fonte e deixava colisão invisível onde estava). Portas e lugares dos moradores nunca fecham; os moradores se ajustam ao ladrilho livre mais perto. |
+| Árvores no caminho | Árvores com tronco ou copa sobre estrada, trilha ou ponte saem (cidade, praia, bosque). |
+| Sprites cortados | As árvores vinham recortadas errado da folha do Brakkosaur: o carvalho perdia 3 colunas (copa achatada à direita) e o pinheiro levava essas colunas (a lasca azul à esquerda de todo pinheiro, no bosque e na cidade). Recorte corrigido, na mesma posição. Um auditor de recortes (`build/crop_audit.py`) passou por todas as folhas e achou mais cortes reais, todos corrigidos: peitoril das janelas das casas, lâminas dos machados da Ferraria, ponta do shuriken do Cavaleiro de Cristal, base do triângulo do selo e peças da arena do Oculus (ampulheta com metade de uma haste, base do cristal, altar com um fio do piso de baixo, ponta do estandarte, brilho do olho rúnico, topo do anel e pedras com pontas de estilhaços vizinhos). Hitboxes medidas iguais antes e depois. Árvore derrubada vira o toco do Pixel Farm no tamanho certo (antes era um quadradinho marrom). |
+| Luzes de postes apagados | O poste que saía do meio da estrada deixava a luz; a luz sai junto. |
 
 ## O que mudou na 8.4
 
@@ -65,10 +76,12 @@ python3 -I html/build/assets_minigames.py <pacotes> out/atlas   # atlas v8mg: Jo
 mkdir -p out/atlas/fix && python3 -I html/build/vesp_clean.py html/source/doom-valley_v7.3.html out/atlas/fix/vesp.webp
 python3 -I html/build/ui_assets.py <pacotes> <fontes_fontsource> out/ui     # @fontsource/pixelify-sans e @fontsource/jacquard-24 (npm)
 python3 -I html/build/build.py html/source/doom-valley_v7.3.html out/atlas html/doom-valley.html out/ui
+# opcional: lista recortes que cortam sprite ou pegam lasca do vizinho (grava os atlas na pasta temporária, não em out/atlas)
+python3 -I html/build/crop_audit.py html/build/assets_v81.py <pacotes> /tmp/atlas_teste
 ```
 
 O código novo fica em `html/build/v8/` (`core.js`, `oculus.js`, `fixes.js`, `fixes2.js`, `fixes3.js`, `ui.js`, `ui.css`,
-`hub.js`, `fp.js`, `fp2.js`, `spider.js`, `world.js`, `fish.js`, `farm.js`, `interiors.js`, `bosses2.js`, `seasons.js`, `minigames.js`, `farm8.js`).
+`hub.js`, `fp.js`, `fp2.js`, `spider.js`, `world.js`, `fish.js`, `farm.js`, `interiors.js`, `bosses2.js`, `seasons.js`, `minigames.js`, `farm8.js`, `hitbox8.js`).
 
 ## Licenças dos assets usados
 

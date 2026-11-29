@@ -14,8 +14,8 @@ import sys, os, re, json, base64
 SRC, ATLAS, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 UIDIR = sys.argv[4] if len(sys.argv) > 4 else None
 HERE = os.path.dirname(os.path.abspath(__file__))
-ORDER = ['core.js', 'oculus.js', 'fixes.js', 'fixes2.js', 'ui.js', 'hub.js', 'fixes3.js', 'fish.js', 'farm.js', 'interiors.js', 'fp.js', 'spider.js', 'bosses2.js', 'fp2.js', 'world.js', 'seasons.js', 'minigames.js', 'farm8.js']
-VERSION = '8.4.0'
+ORDER = ['core.js', 'oculus.js', 'fixes.js', 'fixes2.js', 'ui.js', 'hub.js', 'fixes3.js', 'fish.js', 'farm.js', 'interiors.js', 'fp.js', 'spider.js', 'bosses2.js', 'fp2.js', 'world.js', 'seasons.js', 'minigames.js', 'farm8.js', 'hitbox8.js']
+VERSION = '8.5.0'
 
 h = open(SRC, encoding='utf-8').read()
 n0 = len(h)
@@ -24,6 +24,26 @@ n0 = len(h)
 # ferreiro: Teo vira Brutus (pedido do criador). Só troca "Teo" entre espaço/aspas/pontuação, o que nunca acontece dentro
 # de base64 (imagens embutidas), então nenhuma imagem é tocada.
 h, nteo = re.subn(r"(?<=[ \"'>(])Teo(?=[ .,:;!?'\"<)])", "Brutus", h)
+# nomes (v8.5, pedido do criador): a base do Nick é a Fazenda; Jardim é o nome da cidade, Novo Jardim por extenso.
+# Só frases (com espaço e artigo) e os rótulos exatos; os ids 'jardim'/'cidade' do código não mudam.
+NOMES = [
+    ('um jardim cercado por linhas de dados', 'uma fazenda cercada por linhas de dados'), ('Jardim estranho', 'Fazenda estranha'),
+    ('VOLTAR AO JARDIM', 'VOLTAR À FAZENDA'), ('DEIXAR NO JARDIM', 'DEIXAR NA FAZENDA'), ('O JARDIM CRESCE', 'A FAZENDA CRESCE'),
+    ("'O JARDIM'", "'A FAZENDA'"), ('Voltar ao jardim', 'Voltar à fazenda'), (' ao jardim', ' à fazenda'), (' do jardim', ' da fazenda'),
+    (' no jardim', ' na fazenda'), (' pelo jardim', ' pela fazenda'), (' seu jardim', ' sua fazenda'), ('O jardim', 'A fazenda'),
+    (' o jardim', ' a fazenda'), ('com jardim, itens', 'com fazenda, itens'), ('Sem jardim.', 'Sem fazenda.'),
+    ('pensado: jardim, dimensões', 'pensado: fazenda, dimensões'), ('equipamento, jardim e desbloqueios', 'equipamento, fazenda e desbloqueios'),
+    ('guarda o jardim,', 'guarda a fazenda,'), ('Jardim · dia', 'Fazenda · dia'), ('Jardim · noite', 'Fazenda · noite'), ('Jardim · invasão', 'Fazenda · invasão'),
+    ("ARX.jardim={n:'Jardim'", "ARX.jardim={n:'Fazenda'"), ("(R?R.n:'Jardim')", "(R?R.n:'Fazenda')"), ("?'Jardim':HRG", "?'Fazenda':HRG"),
+    ("jardim:'Jardim',cidade:'Cidade'", "jardim:'Fazenda',cidade:'Novo Jardim'"), ("HRN={cidade:'Cidade'", "HRN={cidade:'Novo Jardim'"),
+    ("NF.hubDef('cidade',{n:'Cidade'", "NF.hubDef('cidade',{n:'Novo Jardim'"), ("'Subir para a Cidade'", "'Subir para Novo Jardim'"),
+    ('Armazém da Cidade', 'Armazém de Novo Jardim'), (', na Cidade (', ', em Novo Jardim ('), ('Laboratório da Cidade', 'Laboratório de Novo Jardim'),
+    ('saída sul da Cidade', 'saída sul de Novo Jardim'), ('leva à Cidade', 'leva a Novo Jardim'),
+    ("'no jardim'", "'na fazenda'"), ('(no jardim ou', '(na fazenda ou'), ("'seu jardim'", "'sua fazenda'"),
+]
+nnome = 0
+for a, b in NOMES:
+    k = h.count(a); nnome += k; h = h.replace(a, b)
 # Vesperon: quadros sem os números que vieram desenhados na folha (gerado por vesp_clean.py)
 VC = os.path.join(ATLAS, 'fix', 'vesp.webp')
 if os.path.exists(VC):
@@ -83,4 +103,4 @@ if os.path.exists(css):
     h = h.replace('</style></head>', '\n/* ===== v8.0 · interface (fontes OFL 1.1: Pixelify Sans, Jacquarda Bastarda 9; molduras Kenney CC0; teclas Brakkosaur) ===== */\n' + inline(open(css, encoding='utf-8').read()) + '\n</style></head>', 1)
 
 open(OUT, 'w', encoding='utf-8').write(h)
-print('ok: %s (%.2f MB -> %.2f MB), atlas: %s · Teo->Brutus: %d' % (OUT, n0 / 1048576, len(h) / 1048576, ', '.join(ids), nteo))
+print('ok: %s (%.2f MB -> %.2f MB), atlas: %s · Teo->Brutus: %d · nomes: %d' % (OUT, n0 / 1048576, len(h) / 1048576, ', '.join(ids), nteo, nnome))

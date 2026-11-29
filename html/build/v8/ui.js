@@ -54,7 +54,7 @@ function titleHint(){const t1=document.querySelector('#nx-title h1');if(t1&&t1.t
  if(k==='ArrowDown'||k==='s'||k==='S'||k==='ArrowUp'||k==='w'||k==='W'){sel=(sel+(k==='ArrowUp'||k==='w'||k==='W'?-1:1)+cards.length)%cards.length;cards.forEach((c,i)=>c.classList.toggle('kb',i===sel));e.preventDefault();return}
  if((k==='Enter'||k===' ')&&sel>=0&&cards[sel]){cards[sel].click();sel=-1;e.preventDefault()}},true)}
 /* dicas reais do jogo na tela de carregamento */
-{const L=document.getElementById('dvload');if(L){const tips=['Aperte E perto das coisas para conversar, plantar e abrir portas.','O Jardim nunca reseta: o que você planta e colhe continua lá.',
+{const L=document.getElementById('dvload');if(L){const tips=['Aperte E perto das coisas para conversar, plantar e abrir portas.','A Fazenda nunca reseta: o que você planta e colhe continua lá.',
  'O Oculus Illuminatus só toma dano no olho aberto.','Os chefes guardam a sua evolução para depois da luta.','Na masmorra, as portas abrem quando a sala é limpa.',
  'Tiro inimigo é sempre quente: laranja ou vermelho. O seu é ciano.','Os monitores do Templo mostram uma ordem. Os olhos da parede escutam.'];let i=Math.random()*tips.length|0;L.setAttribute('data-tip','Dica · '+tips[i]);
  const iv=setInterval(()=>{if(!document.getElementById('dvload')){clearInterval(iv);return}i=(i+1)%tips.length;L.setAttribute('data-tip','Dica · '+tips[i])},3200)}}

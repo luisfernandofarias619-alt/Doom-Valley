@@ -77,6 +77,6 @@ addk('cast', [tbox((10, 560, 84, 640)), tbox((88, 560, 168, 640))])
 addk('tele', [tbox((198, 560, 280, 640))])
 addk('spike', [tbox((292, 556, 346, 652))])
 for b in ((24, 76, 70, 126), (88, 76, 134, 126), (152, 76, 200, 126), (212, 76, 262, 126), (276, 76, 324, 126)): A.add('k_slash', KS.crop(tbox(b)), anchor=(.5, .5))
-for b in ((158, 644, 176, 660), (176, 644, 194, 660)): A.add('k_shur', KS.crop(tbox(b)), anchor=(.5, .5))
+for b in ((158, 640, 176, 660), (176, 640, 194, 660)): A.add('k_shur', KS.crop(tbox(b)), anchor=(.5, .5))   # v8.5: a ponta de cima ia até y=641
 A.save(OUT)
 print('ok v8b2')
