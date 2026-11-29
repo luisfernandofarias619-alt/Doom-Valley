@@ -14,7 +14,7 @@ import sys, os, re, json, base64
 SRC, ATLAS, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 UIDIR = sys.argv[4] if len(sys.argv) > 4 else None
 HERE = os.path.dirname(os.path.abspath(__file__))
-ORDER = ['core.js', 'oculus.js', 'fixes.js', 'fixes2.js', 'ui.js', 'hub.js', 'fixes3.js', 'fish.js', 'fp.js', 'spider.js', 'fp2.js', 'world.js']
+ORDER = ['core.js', 'oculus.js', 'fixes.js', 'fixes2.js', 'ui.js', 'hub.js', 'fixes3.js', 'fish.js', 'farm.js', 'fp.js', 'spider.js', 'fp2.js', 'world.js']
 VERSION = '8.1.0'
 
 h = open(SRC, encoding='utf-8').read()
