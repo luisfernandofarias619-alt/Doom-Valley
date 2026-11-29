@@ -1,9 +1,17 @@
-# DOOM VALLEY — versão HTML 8.3
+# DOOM VALLEY — versão HTML 8.4
 
 `doom-valley.html` é o jogo completo num arquivo só (abre direto no navegador, inclusive no celular).
 Ele é montado a partir do HTML 7.3 enviado pelo criador, que fica preservado sem alterações em
 `source/doom-valley_v7.3.html`. Nada do jogo original foi apagado: a v8 entra como camadas novas
 dentro do motor (o mesmo jeito que as versões 7.1, 7.2 e 7.3 foram feitas).
+
+## O que mudou na 8.4
+
+| Pedido | O que foi feito |
+|---|---|
+| Grade livre estilo Stardew Valley, só na fazenda, com espaço maior | A lavoura fixa 9×6 e o pátio de máquinas saíram do Jardim. Um portão na cerca da direita leva à **Fazenda**: área própria de 40×28 ladrilhos (mais de 800 livres, contra 54). Cada ladrilho é livre: limpar mato, pedra, tronco e toco (foice, picareta, machado; ferramentas melhores batem mais forte), arar, plantar, regar, adubar e colher; colocar máquinas, aspersores, espantalho, para-raios, coletor, árvores frutíferas, cercas (as peças se emendam) e caminhos de pedra em qualquer ladrilho. O ladrilho à frente do Nick mostra a prévia: verde cabe, vermelho não. AÇÃO em algo colocado usa ou recolhe. |
+| Saves antigos | A lavoura (com as plantas, adubos e aspersores) e as máquinas do pátio aparecem na fazenda no mesmo arranjo. |
+| Extras | Poço que enche o regador, caixa de envio na entrada, lagoa com peixes, mato que volta a crescer devagar, tutorial em cutscene na primeira visita. Cercas e caminhos: 5 madeira ou 5 pedra (oficina ou direto no item ativo). A melhoria da casa que dava lugares no pátio agora é uma cisterna: o regador amanhece cheio. |
 
 ## O que mudou na 8.3
 
@@ -60,7 +68,7 @@ python3 -I html/build/build.py html/source/doom-valley_v7.3.html out/atlas html/
 ```
 
 O código novo fica em `html/build/v8/` (`core.js`, `oculus.js`, `fixes.js`, `fixes2.js`, `fixes3.js`, `ui.js`, `ui.css`,
-`hub.js`, `fp.js`, `fp2.js`, `spider.js`, `world.js`, `fish.js`, `farm.js`, `interiors.js`, `bosses2.js`, `seasons.js`, `minigames.js`).
+`hub.js`, `fp.js`, `fp2.js`, `spider.js`, `world.js`, `fish.js`, `farm.js`, `interiors.js`, `bosses2.js`, `seasons.js`, `minigames.js`, `farm8.js`).
 
 ## Licenças dos assets usados
 
