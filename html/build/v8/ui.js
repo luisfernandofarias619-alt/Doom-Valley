@@ -79,4 +79,7 @@ Demônio-Lodo e Guardião de Gelo: "Boss: Demon Slime FREE" e "Frost Guardian FR
 Golem Meca-Pedra: "Boss: Mecha-Stone Golem [FREE]", de Kronovi-.<br>
 Cavaleiro de Cristal: "Crystal Knight", de Brother Daniel.<br>
 Pesca: Cozy Fishing UI (demo), de dobo_ui (dobo-ui.itch.io).<br>
-Fazenda: Pixel Farm Tileset (reodesuxz) e Cozy Farming Crops (versão gratuita).</p>`;return i<0?s+P:s.slice(0,i)+P+s.slice(i)}}
+Fazenda: Pixel Farm Tileset (reodesuxz) e Cozy Farming Crops (versão gratuita).</p>
+<p class=m><b>v8.3 · estações, cutscenes e minigames</b><br>
+Minigames (Jogo da Velha, Boliche de Abóboras e Hóquei no Gelo): pacote "minigames", de Aleksandr Makarov (@IknowKingRabbit): X e O, pinos, bola, setas, medidor de força, molduras, tacos e disco.<br>
+Cutscenes, cartões das estações, abóboras, bonecos de neve, jardineiras e luzinhas: desenhados no próprio jogo.</p>`;return i<0?s+P:s.slice(0,i)+P+s.slice(i)}}

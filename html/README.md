@@ -1,9 +1,18 @@
-# DOOM VALLEY — versão HTML 8.2
+# DOOM VALLEY — versão HTML 8.3
 
 `doom-valley.html` é o jogo completo num arquivo só (abre direto no navegador, inclusive no celular).
 Ele é montado a partir do HTML 7.3 enviado pelo criador, que fica preservado sem alterações em
 `source/doom-valley_v7.3.html`. Nada do jogo original foi apagado: a v8 entra como camadas novas
 dentro do motor (o mesmo jeito que as versões 7.1, 7.2 e 7.3 foram feitas).
+
+## O que mudou na 8.3
+
+| Pedido | O que foi feito |
+|---|---|
+| Contar a história com imagens, não com o painel de texto do começo | Abertura em cutscene: monitor cardíaco no escuro, o N.E.X.U.S. montando o Nick pixel a pixel e a câmera mostrando jardim, casa, portal e portão da Cidade. As cenas da história (que eram painéis) viram cutscenes com caixa de fala; as da Ponte ganharam imagens (gráfico da Lune, rachadura, arco acendendo, sala branca). Diário → Memórias revê tudo. A opção de cinemáticas desligadas volta ao jeito antigo. |
+| Estações com mudanças visuais e coisas únicas | Cartão animado no começo de cada estação, com a festa e o que plantar. Pétalas na primavera, borboletas no verão e folhas no outono (só com tempo bom). Na praça: jardineiras de flores (primavera), girassóis (verão), feno e abóboras (outono), bonecos de neve e luzinhas piscando nos beirais à noite (inverno). |
+| Eventos nas estações | No dia de festa, a câmera mostra a barraca com confete na primeira chegada. Três eventos diários novos: Torneio no Café, Boliche na praça (outono) e Rinque na praça (inverno). |
+| Eventos de minigames | Jogo da Velha (mesa do Café todo dia; torneio de 3 adversários na Festa das Flores), Boliche de Abóboras (Feira da Colheita) e Hóquei no Gelo (Festival do Gelo), com arte do pacote de Aleksandr Makarov. Prêmio uma vez por festa/evento; dá para jogar de novo por diversão. |
 
 ## O que mudou na 8.2
 
@@ -44,13 +53,14 @@ python3 -I html/build/assets_v81.py <pacotes> out/atlas      # atlas v8w: terren
 python3 -I html/build/assets_spider.py <pacotes> out/atlas   # atlas v8sp: Mater Oculorum
 python3 -I html/build/assets_fish.py <pacotes> out/atlas     # atlas v8fi: pesca
 python3 -I html/build/assets_bosses.py <pacotes> out/atlas   # atlas v8b2: Demônio-Lodo e Guardião de Gelo
+python3 -I html/build/assets_minigames.py <pacotes> out/atlas   # atlas v8mg: Jogo da Velha, Boliche, Hóquei
 mkdir -p out/atlas/fix && python3 -I html/build/vesp_clean.py html/source/doom-valley_v7.3.html out/atlas/fix/vesp.webp
 python3 -I html/build/ui_assets.py <pacotes> <fontes_fontsource> out/ui     # @fontsource/pixelify-sans e @fontsource/jacquard-24 (npm)
 python3 -I html/build/build.py html/source/doom-valley_v7.3.html out/atlas html/doom-valley.html out/ui
 ```
 
 O código novo fica em `html/build/v8/` (`core.js`, `oculus.js`, `fixes.js`, `fixes2.js`, `fixes3.js`, `ui.js`, `ui.css`,
-`hub.js`, `fp.js`, `fp2.js`, `spider.js`, `world.js`).
+`hub.js`, `fp.js`, `fp2.js`, `spider.js`, `world.js`, `fish.js`, `farm.js`, `interiors.js`, `bosses2.js`, `seasons.js`, `minigames.js`).
 
 ## Licenças dos assets usados
 
@@ -72,9 +82,12 @@ O código novo fica em `html/build/v8/` (`core.js`, `oculus.js`, `fixes.js`, `fi
 | Crystal Knight, Brother Daniel | Cavaleiro de Cristal | uso liberado com **crédito** |
 | Cozy Fishing UI (demo), dobo_ui | pesca | comercial ok; proíbe revenda, NFT e treino de IA |
 | Cozy Farming Crops (gratuito) | batata, couve, repolho, alho, beterraba | comercial ok |
+| minigames (AllGames), Aleksandr Makarov | Jogo da Velha, Boliche de Abóboras, Hóquei no Gelo | comercial ok, pode modificar; sem redistribuir os arquivos; **crédito obrigatório** |
 | Pixelify Sans, Jacquard 24 | fontes | SIL OFL 1.1 |
 
 Não usados: **Modern Interiors Free (LimeZu)**, porque a licença da versão grátis proíbe uso comercial. Ainda não
 entraram (licença ok, falta de tempo ou de lugar certo): Modern Convenience Store (arte em alta resolução, não pixel art), Kenney Board
 Game Info, World of Solaria (vaca), Pixel Lands (o Nick usa o Brakkosaur para combinar com os moradores), o jardim
-isométrico (outra projeção), `magic/purple`, `Objects/traps` e os VFX soltos.
+isométrico (outra projeção), `magic/purple`, `Objects/traps` e os VFX soltos. Na fila para as próximas versões: pacotes
+de SnowHex (Pixel Plains, interiores, móveis, abóboras, animações, Fire Zone, Harvest Summer e ferramentas; uso comercial
+liberado, crédito a SnowHex).
