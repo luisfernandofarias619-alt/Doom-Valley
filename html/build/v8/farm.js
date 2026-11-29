@@ -7,11 +7,12 @@
      continuam iguais. */
 {
 const W8f=()=>!!(ATL.v8w&&atl('v8w')&&ATL.v8w.sl_td);
-const CMAP={trigo:['cr_wheat'],tomate:['cr_tomato'],milho:['cr_corn'],abobora:['cr_pumpkin'],morango:['cr_strawberry'],cenoura:['cr_carrot_ice'],
+const CMAP={trigo:['cr_wheat'],tomate:['cr_tomato'],milho:['cr_corn'],abobora:['sh_pumpkin',[1,2,3,4],'v8sh','cr_pumpkin'],morango:['cr_strawberry'],cenoura:['cr_carrot_ice'],
  batata:['cz_potato',[0,1,2,2]],couve:['cz_lettuce'],repolho:['cz_lettuce_ice'],alho:['cz_onion_dark'],beterraba:['cz_onion_red']};
 const C8={};
 {const _cs=cropSpr;cropSpr=function(k,st,dead){const M=CMAP[k];if(dead||!M||!W8f())return _cs.apply(this,arguments);const key=k+st;if(C8[key])return C8[key];
- const L=ATL.v8w[M[0]];if(!L)return _cs.apply(this,arguments);const fi=M[1]?M[1][st]:st,f=L[Math.min(L.length-1,fi)],im=atl('v8w');
+ let aid=M[2]||'v8w',an=M[0],fm=M[1];if(aid!=='v8w'&&!(ATL[aid]&&atl(aid)&&ATL[aid][an])){aid='v8w';an=M[3];fm=null}   // v8.6: abóbora do SnowHex; sem o atlas, a do Pixel Farm
+ const L=an&&ATL[aid][an];if(!L)return _cs.apply(this,arguments);const fi=fm?fm[st]:st,f=L[Math.min(L.length-1,fi)],im=atl(aid);
  const cv=document.createElement('canvas');cv.width=16;cv.height=18;const g=cv.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(im,f[0],f[1],f[2],f[3],Math.round(8-f[4]),Math.round(17-f[5]),f[2],f[3]);
  if(k==='batata'&&st>=3){g.fillStyle='#c9a86a';g.fillRect(4,15,3,2);g.fillRect(9,16,3,2);g.fillStyle='#8a6a3a';g.fillRect(4,16,1,1);g.fillRect(11,17,1,1)}
  return C8[key]=cv}}

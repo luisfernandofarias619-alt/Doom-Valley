@@ -1,9 +1,17 @@
-# DOOM VALLEY — versão HTML 8.5
+# DOOM VALLEY — versão HTML 8.6
 
 `doom-valley.html` é o jogo completo num arquivo só (abre direto no navegador, inclusive no celular).
 Ele é montado a partir do HTML 7.3 enviado pelo criador, que fica preservado sem alterações em
 `source/doom-valley_v7.3.html`. Nada do jogo original foi apagado: a v8 entra como camadas novas
 dentro do motor (o mesmo jeito que as versões 7.1, 7.2 e 7.3 foram feitas).
+
+## O que mudou na 8.6
+
+| Pedido | O que foi feito |
+|---|---|
+| Pack SnowHex como complemento, só onde for melhor | Cada folha foi comparada com o que o jogo já usa. **Entrou:** a abóbora da lavoura (semente, broto, planta, abóbora verde e madura com rama; a do Pixel Farm era uma bolinha escondida na folhagem); abóboras, caixotes e placa no outono de Novo Jardim (antes, abóboras desenhadas por código), com a banca na porta do Armazém; cozinha de verdade no Café, na casa do Nick e na da Celeste (fogão com forno, geladeira com ímãs, pia, bancada de mármore, cafeteira, micro-ondas e vitrine de doces no lugar do fogão e da geladeira cinzas genéricos); loja no Armazém (prateleiras com produtos, geladeira de bebidas e balcão contínuo com caixa, no lugar das estantes e dos três gaveteiros soltos); TV sobre o rack e abajur na casa do Nick; monitor e impressora na mesa da Dra. Lune; vasos de planta. A madeira desses móveis foi puxada para o tom dos móveis Brakkosaur, para não ficar dois marrons na mesma sala. **Ficou de fora:** terreno, árvores, cercas e solo do Pixel Plains (estilo chapado, mais pobre que o atual), piso de madeira dos interiores, Fire Zone (só parede e piso liso; a Cinderfall atual é mais rica), a animação de golpe das ferramentas (só a ferramenta e as mãos do boneco do pack, flutuaria sobre o Nick) e os ícones de ferramenta (o pack não tem enxada, regador nem vara). **Atenção:** o Harvest Summer Free diz no leia-me que é só para projeto não comercial; não foi usado. |
+| Barras dos chefes antigos (sobra da coletânea) | Rhino, Drácula e Vesperon ganharam barra própria: aço com faixas de perigo e rebites (Rhino), placa gótica com morcegos e sangue escorrendo (Drácula), pedra em brasa com faíscas e estamina embaixo (Vesperon). Todas com rastro do dano recente, marcas de fase com ícone e os avisos de antes (vulnerável, forma de morcego, exausto). |
+| "O vampiro está feio" | O Drácula era o único chefe desenhado em vetor (curvas lisas e degradês). Agora é pixel art: cabelo com bico, orelhas pontudas, olhos em brasa, gravata, medalhão, gola alta e capa com forro vermelho e barra recortada que balança; presas no ataque, garras na investida, clarão ao apanhar e morcegos em pixel na forma de morcego. |
 
 ## O que mudou na 8.5
 
@@ -73,6 +81,7 @@ python3 -I html/build/assets_spider.py <pacotes> out/atlas   # atlas v8sp: Mater
 python3 -I html/build/assets_fish.py <pacotes> out/atlas     # atlas v8fi: pesca
 python3 -I html/build/assets_bosses.py <pacotes> out/atlas   # atlas v8b2: Demônio-Lodo e Guardião de Gelo
 python3 -I html/build/assets_minigames.py <pacotes> out/atlas   # atlas v8mg: Jogo da Velha, Boliche, Hóquei
+python3 -I html/build/assets_snowhex.py <pacotes> out/atlas    # atlas v8sh: móveis e abóboras do Pixel Plains (SnowHex)
 mkdir -p out/atlas/fix && python3 -I html/build/vesp_clean.py html/source/doom-valley_v7.3.html out/atlas/fix/vesp.webp
 python3 -I html/build/ui_assets.py <pacotes> <fontes_fontsource> out/ui     # @fontsource/pixelify-sans e @fontsource/jacquard-24 (npm)
 python3 -I html/build/build.py html/source/doom-valley_v7.3.html out/atlas html/doom-valley.html out/ui
@@ -81,7 +90,7 @@ python3 -I html/build/crop_audit.py html/build/assets_v81.py <pacotes> /tmp/atla
 ```
 
 O código novo fica em `html/build/v8/` (`core.js`, `oculus.js`, `fixes.js`, `fixes2.js`, `fixes3.js`, `ui.js`, `ui.css`,
-`hub.js`, `fp.js`, `fp2.js`, `spider.js`, `world.js`, `fish.js`, `farm.js`, `interiors.js`, `bosses2.js`, `seasons.js`, `minigames.js`, `farm8.js`, `hitbox8.js`).
+`hub.js`, `fp.js`, `fp2.js`, `spider.js`, `world.js`, `fish.js`, `farm.js`, `interiors.js`, `bosses2.js`, `seasons.js`, `minigames.js`, `farm8.js`, `snowhex.js`, `bars8.js`, `drac8.js`, `hitbox8.js`).
 
 ## Licenças dos assets usados
 
@@ -104,11 +113,13 @@ O código novo fica em `html/build/v8/` (`core.js`, `oculus.js`, `fixes.js`, `fi
 | Cozy Fishing UI (demo), dobo_ui | pesca | comercial ok; proíbe revenda, NFT e treino de IA |
 | Cozy Farming Crops (gratuito) | batata, couve, repolho, alho, beterraba | comercial ok |
 | minigames (AllGames), Aleksandr Makarov | Jogo da Velha, Boliche de Abóboras, Hóquei no Gelo | comercial ok, pode modificar; sem redistribuir os arquivos; **crédito obrigatório** |
+| Pixel Plains Furniture Pack (grátis), Jose Javier (SnowHex) e NandooPX | cozinha, loja, escritório, vasos | comercial ok, pode editar; sem revenda nem redistribuir; crédito apreciado |
+| Pixel Plains Crops Pack (abóboras, grátis), Jose Javier (SnowHex) | abóbora da lavoura, adereços de outono | comercial ok, pode modificar; sem revenda; crédito apreciado; proíbe NFT/cripto |
 | Pixelify Sans, Jacquard 24 | fontes | SIL OFL 1.1 |
 
-Não usados: **Modern Interiors Free (LimeZu)**, porque a licença da versão grátis proíbe uso comercial. Ainda não
+Não usados: **Modern Interiors Free (LimeZu)** e **Harvest Summer Free (SnowHex)**, porque a licença da versão grátis proíbe uso comercial. Ainda não
 entraram (licença ok, falta de tempo ou de lugar certo): Modern Convenience Store (arte em alta resolução, não pixel art), Kenney Board
 Game Info, World of Solaria (vaca), Pixel Lands (o Nick usa o Brakkosaur para combinar com os moradores), o jardim
-isométrico (outra projeção), `magic/purple`, `Objects/traps` e os VFX soltos. Na fila para as próximas versões: pacotes
-de SnowHex (Pixel Plains, interiores, móveis, abóboras, animações, Fire Zone, Harvest Summer e ferramentas; uso comercial
-liberado, crédito a SnowHex).
+isométrico (outra projeção), `magic/purple`, `Objects/traps` e os VFX soltos. Do SnowHex, ficaram de fora por não serem melhores que o
+atual: terreno, árvores e solo do Pixel Plains, piso dos interiores, Fire Zone (licença comercial sem edição), animação de golpe
+e ícones de ferramenta (CC0, mas sem enxada, regador e vara).
