@@ -66,4 +66,11 @@ Free Basic Pixel Art Asset Pack, de Brakkosaur (brakkosaur.itch.io): moradores, 
 Pixel Gnome Animated NPC Pack (amostra), de Pixel Gnome: Ossian e a gnoma da praça.<br>
 Wild Life · Free Animated Animal Sprite Pack: esquilo, tartaruga e pássaro.<br>
 Fantasy UI Borders, de Kenney (kenney.nl, CC0): molduras da interface.<br>
-Fontes sob a SIL Open Font License 1.1: Pixelify Sans (The Pixelify Sans Project Authors) e Jacquard 24 (The Soft Type Project Authors).</p>`;return i<0?s+P:s.slice(0,i)+P+s.slice(i)}}
+Fontes sob a SIL Open Font License 1.1: Pixelify Sans (The Pixelify Sans Project Authors) e Jacquard 24 (The Soft Type Project Authors).</p>
+<p class=m><b>v8.1 · terreno, casas, móveis, Nick, Tesseract e Mater Oculorum</b><br>
+MATER OCULORUM: arte e animações "Spider Boss + Scenario + Hero", de João Gabardo (joaozitocreations), usadas com autorização do autor.<br>
+Pixel Farm Tileset, de reodesuxz: grama, flores, terra, areia e adereços da fazenda.<br>
+Cozy Town (versão gratuita): casa e bigorna da Ferraria.<br>
+Reclaim! asset pack, de belillart e angeldustjdr: tanques, consoles e maca do Laboratório e a forja da Ferraria.<br>
+Free Basic Pixel Art Asset Pack, de Brakkosaur: também o corpo do Nick, os móveis, as paredes e telhados das casas e o calçamento.<br>
+Deco (fonte octogonal da praça e barris): arte do criador do jogo.</p>`;return i<0?s+P:s.slice(0,i)+P+s.slice(i)}}

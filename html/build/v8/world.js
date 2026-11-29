@@ -79,8 +79,7 @@ function bld8(k,w,h,o){const cv=document.createElement('canvas');cv.width=w;cv.h
 {const _ob=obld;obld=function(M,x,y,w,h,st,door){if(st&&st.k==='ferr'&&W8()&&w===9){x+=2;w=6}return _ob.call(this,M,x,y,w,h,st,door)}}
 /* fonte da praça */
 {const _f=HPROPS.fountain;HPROPS.fountain=function(){if(!W8())return _f.apply(this,arguments);return sprK('p8_fount',44,32,g=>{const f=fr8('fount',0);g.drawImage(atl('v8w'),f[0],f[1],f[2],f[3],Math.round((44-f[2])/2),32-f[3],f[2],f[3])})}}
-HUB.draw0.push((c,C)=>{if(!W8()||!ARN.cur||ARN.cur.id!=='cidade')return;const t=HUB.t,x=30.5*TL,y=22.4*TL;c.save();c.globalCompositeOperation='lighter';   // brilho da água
- for(let i=0;i<6;i++){const a=t*1.3+i*1.05,rr=18+8*Math.sin(t*2+i);c.globalAlpha=.25+.2*Math.sin(t*4+i*2);c.fillStyle='#bff6ff';c.fillRect(Math.round(x+Math.cos(a)*rr),Math.round(y+Math.sin(a)*rr*.45),2,2)}c.restore()});
+/* a fonte da praça é a fonte octogonal animada do Deco (arte do criador), na mesma densidade de pixel do hub */
 
 /* ---------- 3) árvores das regiões ---------- */
 NF.on('hub:enter',e=>{if(!W8())return;const C=curC();if(!C)return;const row=()=>[0,0,3,2][hSeason()]||0;
@@ -142,6 +141,12 @@ HUB.ints.push((L,C)=>{if(!C||!ARN.cur||ARN.cur.id!=='lab')return;const P=C.M.spo
 gwrap('cidade',M=>{for(const[x,y,a]of[[5,36,'pf_log'],[16,35,'pf_crate'],[16,34,'pf_barrel'],[4,35,'pf_wheelbarrow']]){mObj(M,{k:'deco',x:(x+.5)*TL,y:(y+1)*TL-2,dr:(c,q)=>{if(W8())dw(c,a,0,q.x,q.y)}});mSolid(M,x,y,1,1)}
  for(const[x,y,a]of[[5,11,'pf_flower_red'],[16,11,'pf_flower_yellow'],[43,11,'pf_flower_pink'],[53,11,'pf_flower_blue']])mObj(M,{k:'deco',x:(x+.5)*TL,y:(y+1)*TL-4,dr:(c,q)=>{if(W8())dw(c,a,0,q.x,q.y)}})});
 
+
+/* ---------- 5b) praça: fonte octogonal do Deco (criador) e barris do Deco perto da Ferraria ---------- */
+NF.on('hub:enter',e=>{if(!e||e.id!=='cidade'||!W8()||!ATL.v8w.dfount)return;const C=curC();if(!C)return;const M=C.M,o=M.obj.find(q=>q.nm==='fountain');if(!o||o.v8f)return;o.v8f=1;
+ for(const q of M.obj){if(q.nm!=='bench'||!q.so)continue;const tx=q.so[0];if(tx!==24&&tx!==34)continue;const nx=tx===24?22:36;M.so[q.so[1]*M.w+tx]=0;q.so=[nx,q.so[1],1,1];q.x+=(nx-tx)*TL;M.so[q.so[1]*M.w+nx]=1}   // bancos abrem espaço para a fonte
+ mSolid(M,27,20,7,4);o.yo=-30;o.dr=(c,q)=>{c.save();c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.ellipse(q.x,q.y-36,128,44,0,0,PI2);c.fill();c.restore();dw(c,'dfount',Math.floor(HUB.t*8),q.x,q.y+10,{sx:1,sy:1})}});
+gwrap('cidade',M=>{for(const[x,y,i]of[[46,35,0],[46,34,2],[53,35,1],[53,34,3]]){mObj(M,{k:'deco',x:(x+.5)*TL,y:(y+1)*TL-2,dr:(c,q)=>{if(W8())v8img(c,'v8w','dbarrel',i,Math.round(q.x),Math.round(q.y),GP*.5,{sm:false})}});mSolid(M,x,y,1,1)}});
 /* ---------- 6) boca da mina no Deserto ---------- */
 NF.on('hub:enter',e=>{if(!e||e.id!=='deserto')return;const C=curC();if(!C)return;const o=C.M.obj.find(q=>q.k==='cave');if(!o||o.v8c)return;o.v8c=1;
  o.dr=(c,q)=>{const x=Math.round(q.x)-34,y=Math.round(q.y)-74,P=(i,j,w,h,cc)=>{c.fillStyle=cc;c.fillRect(x+i*2,y+j*2,w*2,h*2)};

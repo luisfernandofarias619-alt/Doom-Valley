@@ -1,4 +1,4 @@
-"""Monta o DOOM VALLEY v8.0 a partir do HTML v7.3 enviado pelo criador (o original não é alterado).
+"""Monta o DOOM VALLEY v8.1 a partir do HTML v7.3 enviado pelo criador (o original não é alterado).
 
 Uso:
     python3 -I build.py <html_origem> <pasta_atlas> <html_saida>
@@ -15,7 +15,7 @@ SRC, ATLAS, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 UIDIR = sys.argv[4] if len(sys.argv) > 4 else None
 HERE = os.path.dirname(os.path.abspath(__file__))
 ORDER = ['core.js', 'oculus.js', 'fixes.js', 'fixes2.js', 'ui.js', 'hub.js', 'fixes3.js', 'fp.js', 'spider.js', 'fp2.js', 'world.js']
-VERSION = '8.0.0'
+VERSION = '8.1.0'
 
 h = open(SRC, encoding='utf-8').read()
 n0 = len(h)
@@ -28,7 +28,7 @@ for aid in ids:
     blocks.append('<script type="application/x-mind-img" data-id="%s">%s</script>' % (aid, b64))
     tables[aid] = json.load(open(os.path.join(ATLAS, aid + '.json')))
     loader.append('["mind-img","%s",%d]' % (aid, len(b64)))
-credit = ('<!-- DOOM VALLEY : IMAGENS (v8.0) · folhas do OCULUS ILLUMINATUS (criador do jogo), Super Pixel Effects Gigapack '
+credit = ('<!-- DOOM VALLEY : IMAGENS (v8.1) · folhas do OCULUS ILLUMINATUS e Deco (criador do jogo), Spider Boss (João Gabardo / joaozitocreations, autorizado), Cozy Town free, Super Pixel Effects Gigapack '
           '(Will Tice / unTied Games), Kenney (CC0), Brakkosaur, Pixel Farm Tileset (reodesuxz), Cozy Farming Crops, Wild Life, '
           'Pixel Gnome, Modern Convenience Store (nacl1234), Reclaim! (belilart e angeldustjdr), isometric pixel garden (@sythpixie), '
           'Cainos Pixel Art Top Down Basic. Uso dentro do jogo; não redistribuir separado. -->\n')
