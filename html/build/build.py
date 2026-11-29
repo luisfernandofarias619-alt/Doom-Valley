@@ -20,6 +20,17 @@ VERSION = '8.1.0'
 h = open(SRC, encoding='utf-8').read()
 n0 = len(h)
 
+# ---------- 0) ajustes no jogo original (v8.2) ----------
+# ferreiro: Teo vira Brutus (pedido do criador). Só troca "Teo" entre espaço/aspas/pontuação, o que nunca acontece dentro
+# de base64 (imagens embutidas), então nenhuma imagem é tocada.
+h, nteo = re.subn(r"(?<=[ \"'>(])Teo(?=[ .,:;!?'\"<)])", "Brutus", h)
+# Vesperon: quadros sem os números que vieram desenhados na folha (gerado por vesp_clean.py)
+VC = os.path.join(ATLAS, 'fix', 'vesp.webp')
+if os.path.exists(VC):
+    vb = base64.b64encode(open(VC, 'rb').read()).decode()
+    h = re.sub(r'(<script type="application/x-mind-img" data-id="vesp">)[^<]+(</script>)', lambda m: m.group(1) + vb + m.group(2), h, count=1)
+    h = re.sub(r'\["mind-img","vesp",\d+\]', '["mind-img","vesp",%d]' % len(vb), h, count=1)
+
 # ---------- 1) atlas novos ----------
 ids = sorted(f[:-5] for f in os.listdir(ATLAS) if f.endswith('.webp'))
 blocks, tables, loader = [], {}, []
@@ -71,4 +82,4 @@ if os.path.exists(css):
     h = h.replace('</style></head>', '\n/* ===== v8.0 · interface (fontes OFL 1.1: Pixelify Sans, Jacquarda Bastarda 9; molduras Kenney CC0; teclas Brakkosaur) ===== */\n' + inline(open(css, encoding='utf-8').read()) + '\n</style></head>', 1)
 
 open(OUT, 'w', encoding='utf-8').write(h)
-print('ok: %s (%.2f MB -> %.2f MB), atlas: %s' % (OUT, n0 / 1048576, len(h) / 1048576, ', '.join(ids)))
+print('ok: %s (%.2f MB -> %.2f MB), atlas: %s · Teo->Brutus: %d' % (OUT, n0 / 1048576, len(h) / 1048576, ', '.join(ids), nteo))

@@ -40,7 +40,8 @@ O código novo fica em `html/build/v8/` (`core.js`, `oculus.js`, `fixes.js`, `fi
 
 | Pacote | Uso no jogo | Licença |
 |---|---|---|
-| Folhas do OCULUS ILLUMINATUS e pasta Deco (criador do jogo) | Oculus, tileset do Templo, fonte octogonal da praça, barris | material do criador |
+| Folhas do OCULUS ILLUMINATUS (criador do jogo) | Oculus, tileset do Templo | material do criador |
+| Pasta Deco (Objects/decoration) | fonte octogonal da praça, barris | autoria sendo confirmada pelo criador; uso liberado por ele |
 | Spider Boss + Scenario + Hero, João Gabardo (joaozitocreations) | Mater Oculorum, barra de vida dela, projétil | autorizado ao criador por e-mail, **crédito obrigatório** (está em Opções → Sobre) |
 | Super Pixel Effects Gigapack (Free), Will Tice / unTied Games | impactos, explosões, raios, brilhos, símbolos | comercial ok, **crédito obrigatório** |
 | Free Basic Pixel Art Asset Pack, Brakkosaur | moradores, retratos, árvores, corpo do Nick, móveis, casas, calçamento, teclas | comercial ok, sem revenda |

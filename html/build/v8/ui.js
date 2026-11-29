@@ -73,4 +73,4 @@ Pixel Farm Tileset, de reodesuxz: grama, flores, terra, areia e adereços da faz
 Cozy Town (versão gratuita): casa e bigorna da Ferraria.<br>
 Reclaim! asset pack, de belillart e angeldustjdr: tanques, consoles e maca do Laboratório e a forja da Ferraria.<br>
 Free Basic Pixel Art Asset Pack, de Brakkosaur: também o corpo do Nick, os móveis, as paredes e telhados das casas e o calçamento.<br>
-Deco (fonte octogonal da praça e barris): arte do criador do jogo.</p>`;return i<0?s+P:s.slice(0,i)+P+s.slice(i)}}
+Pasta Deco (fonte octogonal da praça e barris): autoria sendo confirmada pelo criador do jogo.</p>`;return i<0?s+P:s.slice(0,i)+P+s.slice(i)}}

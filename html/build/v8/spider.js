@@ -169,6 +169,7 @@ function mtDraw(b,c){c=c||ctx;const M=b.mt;if(!M||!ATL.v8sp)return;const n=nA(M.
  if(b.flash>0){c.save();c.globalCompositeOperation='lighter';c.globalAlpha=b.flash*.5;sp(M.an,fi,b.x,y,.82,{fx:M.face>0?1:-1});c.restore()}}
 function mtHit(e,p,d){if(!isMT())return;const M=e.mt;if(!M||M.st==='intro'||M.st==='dead')return 1e-6;v8fx('hit',p.x,p.y,{s:1.6});NF.burst&&NF.burst(p.x,p.y,rd()<.5?'#c8ff3d':'#101010',4,{speed:120});
  const m=(e.vuln||1)*(M.exp>0?1.3:1);return m!==1?d*m:undefined}
+FE.mater=[6,7];   // força 6, estranheza 7: pontuação 16,5, entre o Oculus (16) e a Anomalia (18,5)
 BD.push({id:'mater',n:'MATER OCULORUM',c:'#c8ff3d',r:46,hp:5200,t:60,cd:26,rate:[2.4,1.9,1.5],phs:[.7,.35],move(){},pats:[],ai:mtAI,draw:mtDraw,onPhase:()=>{},onHit:mtHit});
 /* ---------------- barra de vida própria (arte do pacote) e olhos restantes ---------------- */
 {const _bb=NF.bossBar;NF.bossBar=(c,b)=>{if(!b||!b.bd||b.bd.id!=='mater'||!ATL.v8sp||!atl('v8sp'))return _bb(c,b);const im=atl('v8sp'),L=ATL.v8sp.bar;if(!L)return _bb(c,b);

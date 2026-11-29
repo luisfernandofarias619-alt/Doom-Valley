@@ -1,8 +1,7 @@
 /* ===== v8.1 · CORREÇÕES DA COLETÂNEA (parte 2): moradores, hub, pesca e câmera =====
    1) Falas: nenhum morador cita as dimensões, os chefes ou o portal ("para parecer que simplesmente não sabem de nada").
       As reações depois de cada chefe saíram; as falas que citavam dimensões foram reescritas na voz de cada um.
-      O ferreiro ganhou falas com mais personalidade (o tapa-olho, o irmão Bento). O nome dele ainda é Teo: o criador vai
-      escolher outro.
+      O ferreiro agora se chama Brutus (escolha do criador): bruto, fala pouco e trabalha muito.
    2) Moradores que chegam de outra região entravam direto no ponto de trabalho (parecia teletransporte). Agora entram
       pela saída ou pela porta mais próxima e andam até lá.
    3) Moradores e figurantes têm corpo: o Nick não atravessa mais ninguém. Os figurantes da praça têm nome e história.
@@ -55,13 +54,16 @@ function nlClean(){for(const id in NL){const T=NL[id];if(!T)continue;T.b={};
   for(const k of['w','t','x'])if(T[k])for(const q in T[k]){const r=nFix(T[k][q]);if(r)T[k][q]=r;else delete T[k][q]}
   if(T.t){if(!T.t.m)T.t.m=T.g[0];if(!T.t.n)T.t.n=T.g[0]}}
  if(SHOPS.mercado&&NREP[SHOPS.mercado.fala])SHOPS.mercado.fala=NREP[SHOPS.mercado.fala];
- const tg=NL.teo;if(tg){tg.g=['Perdi o olho para uma faísca. Desde então eu respeito o fogo, e ele me respeita de volta.','Um olho só basta para ver uma lâmina torta.',
-   'Ferramenta boa some na mão. Ferramenta ruim vira assunto.','Martelo pesado não é força. É paciência com peso.','Não encosta na bigorna. Ela está quente. Ela sempre está quente.',
-   'Cobre, ferro, ouro, titânio. Nessa ordem. Ninguém pula degrau.','O tapa-olho? Foi a Nina que costurou. Não conta para ela que eu gosto.',
-   'O Bento martelava cantando. Eu martelo contando. Cada um do seu jeito.','Barulho de forja acalma. Silêncio é que incomoda.','Se a picareta não entra, é a pedra que está certa. Volta com uma melhor.'];
-  if(tg.h&&tg.h[0])tg.h[0]=tg.h[0].map(l=>/^Teo\. Ferreiro\.?$/.test(l)?'Ferreiro. O resto você descobre com o tempo.':l)}}
+ const tg=NL.teo;if(tg){   // v8.2: Brutus, bruto e agressivo, fala pouco e trabalha muito (pedido do criador)
+  tg.g=['Fala rápido. Tô trabalhando.','Hm.','Ferro não espera. Você também não devia.','Encosta na bigorna e eu te encosto na parede.','Picareta cega? Traz. Não chora.',
+   'Cobre, ferro, ouro, titânio. Nessa ordem. Sem atalho.','Perdi o olho numa faísca. Continuei martelando.','Barulho de forja é o único som que presta.','Não sou de conversa. Sou de martelo.','Sobrou ferro. Leva. Antes que eu mude de ideia.'];
+  tg.s=[['Primavera. Fila de enxada. Odeio fila.','Chuva enferruja. Passa óleo, preguiçoso.'],['Calor. Duas fornalhas: a minha e o sol.','Trabalho de madrugada. Não me acorda.'],['Ar seco. Bom pra fundir. Sai da frente.','Machado afiado, lenha pro inverno. Simples.'],['Inverno. Todo mundo quer ficar perto da forja. Paga ou sai.','Neve na trilha do Bosque. Não força.']];
+  tg.w={chuva:'Chuva. Janela fechada. Pronto.',tempestade:'Raio gosta de metal. Eu gosto de ficar vivo.',neve:'A Mina não sente neve. Eu também não.',neblina:'Neblina. Acendo tudo. Não reclama.',anomalia:'Céu estranho. Fica perto do fogo e cala a boca.'};
+  tg.t={m:'Cedo. Bom. Quem acorda cedo quebra menos ferramenta.',n:'Ainda acordado? A forja não dorme. Eu também não.'};
+  tg.h=[['Brutus. Ferreiro. Fim.','Quer algo? Fala logo.'],['Você cuida das ferramentas. Respeito. Pouco, mas respeito.','Meu irmão Bento ia fundo na Mina. Mais fundo do que devia.'],['Desceu fundo na Mina? Viu uma luz lá embaixo? ...Esquece.','Volta inteiro. Sempre. É uma ordem.']];
+  tg.x=Object.assign(tg.x||{},{mina:'Nível dez da Mina. Ninguém volta igual. Cuidado.',titanio:'Titânio. Achei que só existia na minha cabeça.',heat:'O Rato-Rei me deve uma bigorna. Ladrão.'})}}
 safe(nlClean);
-{const _fl=NF.festLine;if(_fl)NF.festLine=(id,f)=>{const l=_fl(id,f);return typeof l==='string'?nFix(l):l}}
+{const _fl=NF.festLine;if(_fl)NF.festLine=(id,f)=>{if(id==='teo')return'Festa. Muita gente. Fico perto da comida. Não me chama pra dançar.';const l=_fl(id,f);return typeof l==='string'?nFix(l):l}}
 
 /* ---------- 2) moradores chegando de outra região entram andando ---------- */
 function v8entry(M,tx,ty){const L=M.exits&&M.exits.length?M.exits.map(e=>[e[0]+(e[2]>>1),e[1]+(e[3]>>1)]):M.doors.map(d=>[Math.round(d.x),Math.round(d.y)+1]);let best=null,bd=1e9;
