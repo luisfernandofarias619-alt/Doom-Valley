@@ -39,8 +39,9 @@ function extOne(c,e){{const mv=e.w<=0&&Math.hypot(e.tx-e.x,e.ty-e.y)>6,st=folkFa
 const CRT={L:[],t:2,reg:null};
 function crtUpd(dt){const id=ARN.cur&&ARN.cur.id;if(V6.scn!=='garden'||!id){CRT.L.length=0;return}if(id!==CRT.reg){CRT.reg=id;CRT.L.length=0;CRT.t=1.5}
  const out=id==='jardim'||(HRG[id]&&HRG[id].out),day=!GL.night||GL.night<.45;
- if(out&&day&&!GL.inv&&(CRT.t-=dt)<=0&&CRT.L.length<5){CRT.t=3+rd()*4;const v=vwR();for(let n=0;n<14;n++){const x=v.x0+50+rd()*(v.x1-v.x0-100),y=v.y0+70+rd()*(v.y1-v.y0-120);if(Math.hypot(x-player.x,y-player.y)<200||!grassy(x,y))continue;
-   const r=rd(),k=r<.5?'bi':r<.8?'sq':'tu';CRT.L.push({k,x,y,st:0,t:0,f:rd()<.5?1:-1,vx:0,vy:0,al:0});break}}
+ const cap=id==='jardim'||id==='deserto'?2:id==='cidade'?3:4;   // v8.7: poucos bichos na fazenda
+ if(out&&day&&!GL.inv&&(CRT.t-=dt)<=0&&CRT.L.length<cap){CRT.t=id==='jardim'?9+rd()*9:3+rd()*4;const v=vwR();for(let n=0;n<14;n++){const x=v.x0+50+rd()*(v.x1-v.x0-100),y=v.y0+70+rd()*(v.y1-v.y0-120);if(Math.hypot(x-player.x,y-player.y)<200||!grassy(x,y))continue;
+   const r=rd(),k=id==='praia'?(r<.6?'bi':'tu'):id==='deserto'?'bi':(r<.6?'bi':'sq');CRT.L.push({k,x,y,st:0,t:0,f:rd()<.5?1:-1,vx:0,vy:0,al:0});break}}   // v8.7: tartaruga só na praia
  for(let i=CRT.L.length-1;i>=0;i--){const b=CRT.L[i];b.t+=dt;b.al=Math.min(1,b.al+dt*2);const d=Math.hypot(player.x-b.x,player.y-b.y),v=vwR();
   if(b.k==='bi'){if(b.st===0&&d<110){b.st=1;b.t=0;b.f=player.x<b.x?1:-1;b.vx=b.f*150;b.vy=-110}if(b.st===1){b.x+=b.vx*dt;b.y+=b.vy*dt;b.vy-=20*dt}}
   else if(b.k==='sq'){if(b.st===0&&d<120){b.st=1;b.t=0;b.f=player.x<b.x?1:-1}if(b.st===1){const nx=b.x+b.f*170*dt;if(walkable(nx,b.y))b.x=nx;else b.al-=dt*3}}
