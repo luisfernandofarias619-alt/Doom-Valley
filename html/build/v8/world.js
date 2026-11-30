@@ -12,7 +12,7 @@
      Laboratório (que ficou maior e com mais coisas para ver). Computador do Nick: mesa de verdade com monitor.
    - Nick: corpo do jogador A do Brakkosaur com o figurino do Nick (sobretudo escuro, faixa ciano, cabelo escuro), da mesma
      altura e estilo dos moradores. A mira, o clarão do tiro, o contorno e o piscar de dano continuam iguais.
-   - Caverna do Deserto: boca de mina com escoramento de madeira e lanterna. Churrasqueira de tijolos com grelha e fumaça. */
+   - Caverna do Deserto: boca de mina com escoramento de madeira e lanterna. Churrasqueira: ver farm87.js (v8.7). */
 {
 const W8=()=>!!(ATL.v8w&&atl('v8w'));
 const fr8=(anim,i)=>{const L=ATL.v8w&&ATL.v8w[anim];return L?L[((i|0)%L.length+L.length)%L.length]:null};
@@ -51,7 +51,7 @@ function texOf(t,s,i,j,seed){const h=fH(i,j,seed+71);
  const ox=Math.round(o[0]/GP),oy=Math.round(o[1]/GP),dirt=[px8('td',0),px8('td',1)];
  for(let y=0;y<ah;y++)for(let x=0;x<aw;x++){const q=(y*aw+x)*4,R=d[q],G2=d[q+1],B=d[q+2];const wx=x+ox,wy=y+oy,i=Math.floor(wx/16),j=Math.floor(wy/16),u=(((wy%16)+16)%16*16+((wx%16)+16)%16)*4;
   if(near(GR,R,G2,B,26)){const P=tex(i,j);if(P){d[q]=P[u];d[q+1]=P[u+1];d[q+2]=P[u+2]}}
-  else if(near(PA,R,G2,B,10)){const P=dirt[(i+j)&1];if(P){d[q]=P[u];d[q+1]=P[u+1];d[q+2]=P[u+2]}}}
+  }   // v8.7: o caminho de pedra original volta (o criador achou bem mais bonito e detalhado que a terra lisa)
  g.putImageData(D,0,0)}catch(e){errs.push('v8 jardim: '+e.message)}return r}}
 /* ---------- 2) casas ---------- */
 function tintTo(g,x,y,w,h,col){g.save();g.globalCompositeOperation='multiply';g.fillStyle=col;g.fillRect(x,y,w,h);g.globalCompositeOperation='destination-over';g.restore()}
@@ -90,7 +90,7 @@ NF.on('hub:enter',e=>{if(!W8())return;const C=curC();if(!C)return;const row=()=>
 const FB=(anim,i,dy)=>(c,x,y,w,h)=>{if(!W8())return false;dw(c,anim,i||0,x+w/2,y+h+(dy||0));return true};
 {const F0=Object.assign({},FURN),wrap=(k,f)=>{const o=F0[k];FURN[k]=function(c,x,y,w,h,q){if(W8()&&f(c,x,y,w,h,q)!==false)return;if(o)return o.apply(this,arguments)}};
  wrap('bed',(c,x,y,w,h)=>{dw(c,w>=80?'bedD':'bedS',0,x+w/2,y+h)});
- wrap('table',(c,x,y,w,h)=>{const k=w>=96?'tbl3':w>=64?'tbl2':'tbl1';if(w>=64){dw(c,'chA',0,x-6,y+h-2);dw(c,'chC',0,x+w+6,y+h-2)}dw(c,k,0,x+w/2,y+h);if(h>=64)dw(c,'chB',0,x+w/2,y+h+18)});
+ wrap('table',(c,x,y,w,h)=>{const k=w>=96?'tbl3':w>=64?'tbl2':'tbl1';if(w>=64){dw(c,'chC',0,x-6,y+h-2);dw(c,'chA',0,x+w+6,y+h-2)}dw(c,k,0,x+w/2,y+h);if(h>=64)dw(c,'chD',0,x+w/2,y+h+18)});   // v8.7: cadeiras viradas para a mesa (chC olha para a direita, chA para a esquerda, chD de costas)
  wrap('shelf',(c,x,y,w,h)=>{for(let xx=x;xx+28<=x+w+4;xx+=64)dw(c,(xx/64|0)%2?'shelf2':'shelf1',0,xx+32,y+h+8)});
  wrap('counter',(c,x,y,w,h)=>{for(let xx=x;xx<x+w-8;xx+=64)dw(c,'counter',(xx/64|0)%2,xx+32,y+h+2)});
  wrap('stove',(c,x,y,w,h)=>{dw(c,'stove',0,x+w/2-(w>40?16:0),y+h);if(w>40)dw(c,'fridge',0,x+w/2+16,y+h)});
@@ -101,33 +101,42 @@ const FB=(anim,i,dy)=>(c,x,y,w,h)=>{if(!W8())return false;dw(c,anim,i||0,x+w/2,y
  wrap('term',(c,x,y,w,h)=>{dw(c,'cons',Math.floor(HUB.t*3),x+w/2,y+h+4,{sx:.75,sy:.75})});
  wrap('tank',(c,x,y,w,h)=>{dw(c,'tank',Math.floor(HUB.t*4+x),x+w/2,y+h+4,{sx:.6,sy:.6})});
  wrap('logs',(c,x,y,w,h)=>{for(let k=0;k<3;k++)dw(c,'pf_log',0,x+w/2-14+k*14,y+h-2-(k%2)*10);dw(c,'pf_log',0,x+w/2,y+h-22)});
- wrap('desk',(c,x,y,w,h)=>{dw(c,w>=96?'tbl3':'tbl2',0,x+w/2,y+h);dw(c,'chB',0,x+w/2,y+h+18)});
+ wrap('desk',(c,x,y,w,h)=>{dw(c,w>=96?'tbl3':'tbl2',0,x+w/2,y+h);dw(c,'chD',0,x+w/2,y+h+18)});
  wrap('bench',(c,x,y,w,h)=>{dw(c,'tbl3',0,x+w/2,y+h);dw(c,'pf_crate',0,x+w-10,y+h+4)})}
 /* computador do Nick: escrivaninha com monitor e o brilho da dimensão selecionada */
-{const _pc=hDrawPC;hDrawPC=function(c,x,y,w,h){if(!W8())return _pc.apply(this,arguments);dw(c,'tbl3',0,x+w/2,y+h);dw(c,'chB',0,x+w/2,y+h+20);
+{const _pc=hDrawPC;hDrawPC=function(c,x,y,w,h){if(!W8())return _pc.apply(this,arguments);dw(c,'tbl3',0,x+w/2,y+h);dw(c,'chD',0,x+w/2,y+h+20);
  const D=V6.D,sel=D&&D.garden.sel&&NF.dims&&NF.dims().find(d=>d.id===D.garden.sel),col=sel?sel.cor:'#b06aff',mx=Math.round(x+w/2)-20,my=Math.round(y+h)-62;
  const P=(i,j,ww,hh,cc)=>{c.fillStyle=cc;c.fillRect(mx+i*2,my+j*2,ww*2,hh*2)};
  P(0,0,20,14,'#1b1d26');P(1,1,18,11,'#0c0a18');P(9,14,2,3,'#2a2e3a');P(6,17,8,1,'#2a2e3a');P(22,4,5,13,'#22252f');P(23,5,3,1,'#3a3e4a');P(23,15,1,1,'#7dff9a');   // monitor e gabinete
  P(-4,18,7,2,'#3a3e4a');P(-3,18,5,1,'#4a4e5a');   // teclado
  const t=GL.t;c.save();c.globalCompositeOperation='lighter';c.globalAlpha=.55+.2*Math.sin(t*3);c.strokeStyle=col;c.lineWidth=2;c.beginPath();c.ellipse(mx+20,my+13,7+Math.sin(t*2)*2,5,0,0,PI2);c.stroke();
  c.globalAlpha=.25;c.fillStyle=RG(c,mx+20,my+13,2,46,col,'#00000000');c.fillRect(mx-26,my-33,92,92);c.restore()}}
+/* v8.7: janelas dos interiores com o mesmo modelo das fachadas (Brakkosaur), em vez das janelinhas antigas; feixe de luz de dia,
+   vidro escuro de noite. Os enfeites de parede foram reposicionados para não cobrir janela nem passar da altura da parede. */
+for(const id of['casa','prefeitura','cafe','ferraria','lab','carpintaria']){const H=HRG[id];if(!H||!H.gen)continue;const g0=H.gen;H.gen=function(){const M=g0.apply(this,arguments);if(!M||!M.obj)return M;
+ for(const o of M.obj){if(o.k!=='decor'||o.v8win)continue;o.v8win=1;const d0=o.dr,an=id==='lab'||id==='prefeitura'?'win2':'win1';o.dr=(c,q)=>{if(!W8())return d0(c,q);const f=fr8(an,0);if(!f)return d0(c,q);
+  dw(c,an,0,q.x,q.y);const G=V6.D?V6.D.garden:null,tod=G?G.tod:.4,nt=GL.night?1:tod<.25||tod>.8?.7:0,hw=f[2]-4,top=q.y-f[3]*2+6;c.save();
+  if(nt){c.globalAlpha=.55*nt;c.fillStyle='#0a1028';c.fillRect(Math.round(q.x-hw),Math.round(top),hw*2,f[3]*2-14)}else{c.globalCompositeOperation='lighter';c.globalAlpha=.07;c.fillStyle='#fff6d8';c.beginPath();c.moveTo(q.x-hw,q.y);c.lineTo(q.x+hw,q.y);c.lineTo(q.x+hw+22,q.y+76);c.lineTo(q.x-hw-22,q.y+76);c.closePath();c.fill()}
+  c.restore()}}return M}}
 /* quadros e enfeites de parede; cadeiras e mais coisas nos interiores */
 const deco=(M,anim,i,tx,ty,o)=>mObj(M,Object.assign({k:'deco',x:(tx+.5)*TL,y:(ty+.5)*TL,yo:-40,dr:(c,q)=>{if(W8())dw(c,anim,i,q.x,q.y)}},o||{}));
 const gwrap=(id,f)=>{const H=HRG[id];if(!H||!H.gen)return;const g0=H.gen;H.gen=function(){const M=g0.apply(this,arguments);if(W8())safe(f,M);return M}};
-gwrap('casa',M=>{deco(M,'paint',0,9,1.4);mObj(M,{k:'deco',x:13.5*TL,y:9*TL,yo:-200,dr:(c,q)=>{if(W8())dw(c,'carpT',0,15.5*TL,9*TL)}})});
-gwrap('prefeitura',M=>{deco(M,'paint',1,4,1.4);deco(M,'shield',0,10.5,1.3)});
-gwrap('cafe',M=>{deco(M,'paint',0,11,1.4);deco(M,'fishp',0,8,1.4)});
-gwrap('ferraria',M=>{deco(M,'axes',0,7.5,1.3);deco(M,'shield',0,11,1.3);
+gwrap('casa',M=>{deco(M,'paint',0,2,1.4);mObj(M,{k:'deco',x:13.5*TL,y:9*TL,yo:-200,dr:(c,q)=>{if(W8())dw(c,'carpT',0,15.5*TL,9*TL)}})});
+gwrap('prefeitura',M=>{deco(M,'paint',1,10,1.4)});   // v8.7: acima da mesa (as prateleiras da loja são altas); o escudo era mais alto que a parede
+gwrap('cafe',M=>{deco(M,'paint',0,11,1.4)});   // v8.7: o peixe ficava em cima da janela (8,5) e a bancada tem coisa alta em cima
+gwrap('ferraria',M=>{deco(M,'axes',0,7.6,1.3);
  /* mesa de verdade com duas cadeiras (antes era só a pilha de toras) */
- ofurn(M,7,6,2,1,(c,x,y,w,h)=>{if(!W8())return;dw(c,'chA',0,x-8,y+h);dw(c,'tbl2',0,x+w/2,y+h+4);dw(c,'chC',0,x+w+8,y+h)})});
-gwrap('carpintaria',M=>{deco(M,'axes',0,6,1.3);ofurn(M,12,2,1,1,(c,x,y,w,h)=>{if(W8()){dw(c,'pf_barrel',0,x+w/2,y+h);dw(c,'pf_crate',0,x+w/2-28,y+h+2)}});
+ ofurn(M,7,6,2,1,(c,x,y,w,h)=>{if(!W8())return;dw(c,'chC',0,x-8,y+h);dw(c,'tbl2',0,x+w/2,y+h+4);dw(c,'chA',0,x+w+8,y+h)})});   // cadeiras viradas para a mesa
+gwrap('carpintaria',M=>{deco(M,'axes',0,10,1.3);   // v8.7: os machados ficavam em cima da janela (6,5)
+ofurn(M,12,2,1,1,(c,x,y,w,h)=>{if(W8()){dw(c,'pf_barrel',0,x+w/2,y+h);dw(c,'pf_crate',0,x+w/2-28,y+h+2)}});
  mObj(M,{k:'deco',x:4*TL,y:8*TL,dr:(c,q)=>{if(W8()){dw(c,'pf_wheelbarrow',0,q.x,q.y);dw(c,'pf_bucket',0,q.x+30,q.y)}}})});
 /* Laboratório maior: dois consoles, dois tanques, maca de exame, estante e uma mesa de anotações */
 {const H=HRG.lab;if(H&&H.gen){const g0=H.gen;H.gen=function(){if(!W8())return g0.apply(this,arguments);const M=room(17,11,TK.FT);
  odoorIn(M,8,10,'cidade',21,37);ofurn(M,1,2,3,2,FURN.term);ofurn(M,4,2,3,2,FURN.term);M.spots.shop=[4,5];
  for(const x of[11,13])ofurn(M,x,2,2,3,FURN.tank);ofurn(M,15,2,1,2,FURN.shelf);
  ofurn(M,12,7,3,2,(c,x,y,w,h)=>{if(W8())dw(c,'pad',Math.floor(HUB.t*4),x+w/2,y+h+6,{sx:.7,sy:.7})});M.spots.pad=[13,9];
- ofurn(M,2,7,3,1,FURN.desk);M.spots.notes=[3,9];deco(M,'paint',1,8,1.4);
+ ofurn(M,2,7,3,1,FURN.desk);M.spots.notes=[3,9];   // v8.7: o quadro ficava em cima da janela (8) e entre tanques altos
+
  M.lights.push([4*TL,3*TL,200,'#1a5a6a'],[12*TL,3*TL,160,'#1a6a5a'],[13*TL,8*TL,140,'#6a1a5a']);return M}}}
 const LABN=['Caderno da Dra. Lune: "Dia 412. As sementes do Jardim germinam em ciclos de 7. Não deveriam."',
  'Caderno da Dra. Lune: "A cidade tem 214 moradores. O censo da prefeitura diz 213. Ninguém sabe quem sobra."',
@@ -155,15 +164,7 @@ NF.on('hub:enter',e=>{if(!e||e.id!=='deserto')return;const C=curC();if(!C)return
   /* trilho e lanterna */P(16,36,20,1,'#3a3a40');P(18,34,1,4,'#4a3a2a');P(26,34,1,4,'#4a3a2a');P(33,34,1,4,'#4a3a2a');P(42,14,3,1,'#2a2a30');P(42,15,3,4,'#ffd890');
   c.save();c.globalCompositeOperation='lighter';c.globalAlpha=.25+.08*Math.sin(HUB.t*5);c.fillStyle=RG(c,x+87,y+34,2,60,'#ffb347','#00000000');c.fillRect(x+27,y-26,120,120);c.restore()}});
 
-/* ---------- 7) churrasqueira de tijolos ---------- */
-{const _g=drGrill;drGrill=function(c,s){if(!W8())return _g.apply(this,arguments);const x=Math.round(s.x)-22,y=Math.round(s.y)-36,P=(i,j,w,h,cc)=>{c.fillStyle=cc;c.fillRect(x+i*2,y+j*2,w*2,h*2)};
- c.save();c.fillStyle='rgba(0,0,0,.3)';c.beginPath();c.ellipse(s.x,s.y,24,6,0,0,PI2);c.fill();c.restore();
- P(1,8,20,10,'#8a3a2a');for(let j=0;j<5;j++)for(let i=0;i<5;i++)P(1+i*4+(j%2?2:0),8+j*2,3,1,'#a04a36');P(1,17,20,1,'#5a241a');
- P(0,6,22,2,'#6a6e78');P(1,6,20,1,'#8a8e98');for(let i=0;i<6;i++)P(2+i*3,5,1,1,'#3a3e48');P(4,11,14,4,'#1a1210');
- P(17,0,4,6,'#7a3424');P(17,0,4,1,'#9a4a34');
- const t=GL.t;c.save();c.globalCompositeOperation='lighter';for(let i=0;i<5;i++){const fl=.5+.5*Math.sin(t*9+i*1.7);c.fillStyle=fl>.5?'#ff8a3d':'#ff3d2a';c.globalAlpha=.75*fl;c.fillRect(x+8+i*6,y+20-fl*4,4,4)}c.restore();
- if(S.amb!==0){c.save();for(let i=0;i<3;i++){const k=(t*.5+i/3)%1;c.globalAlpha=(1-k)*.3;c.fillStyle='#cfd6de';c.beginPath();c.arc(x+38+Math.sin(t+i*2)*5,y-2-k*36,3+k*7,0,PI2);c.fill()}c.restore()}}}
-
+/* ---------- 7) churrasqueira: v8.7 volta a clássica de bola com tampa (farm87.js); a de tijolos saiu ---------- */
 /* ---------- 8) Nick com o corpo do Brakkosaur ---------- */
 let NKR8=null;function nickRim8(){if(NKR8)return NKR8;const im=atl('v8w');if(!im)return null;const cv=document.createElement('canvas');cv.width=im.width;cv.height=im.height;const g=cv.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#00f2ff';g.fillRect(0,0,cv.width,cv.height);return NKR8=cv}
 {const _dn=NF.drawNick;NF.drawNick=c=>{if(!W8()||NF.nickOld8)return _dn(c);if(!NF.nickOn())return false;const st=NKST,s=GP,now=gameTime;

@@ -15,7 +15,8 @@ const rug=(M,anim,cx,cy)=>mObj(M,{k:'deco',x:cx,y:cy,yo:-400,dr:(c,q)=>{if(W8i()
 const prop=(M,anim,tx,ty,solid,o)=>{mObj(M,Object.assign({k:'deco',x:(tx+.5)*TL,y:(ty+1)*TL-2,dr:(c,q)=>{if(W8i())dwi(c,anim,(o&&o.i)||0,q.x,q.y)}},o||{}));if(solid)mSolid(M,tx,ty,1,1)};
 const HOMES={
  casa_c1:{n:'Casa do Augusto',cor:'#9fd8ff',reg:'cidade',door:[21,9],floor:TK.FT,build(M){ofurn(M,1,2,2,3,FURN.bed);ofurn(M,4,2,4,1,FURN.shelf);ofurn(M,9,2,3,1,FURN.desk);ofurn(M,12,2,1,2,FURN.plant);
-   ofurn(M,9,6,3,2,FURN.table);rug(M,'carpR',5*TL,6.5*TL);wall(M,'paint',1,6,1.4);wall(M,'shield',0,12.3,1.3);prop(M,'pf_crate',1,7,1);
+   ofurn(M,9,6,3,2,FURN.table);rug(M,'carpR',5*TL,6.5*TL);wall(M,'paint',1,10,1.4);   // v8.7: acima da escrivaninha (a estante é alta); o escudo passava da parede
+  prop(M,'pf_crate',1,7,1);
    M.spots.v8i=[[10,4,'Pilha de formulários','Formulário 27-B: pedido de autorização para pedir um formulário. Assinado em três vias. O Augusto carimbou as três duas vezes.'],
     [6,4,'Retrato antigo','Um Augusto bem mais novo, de bigode, na porta da escola. Ao lado dele, sorrindo, a professora: Dona Cida.'],
     [2,6,'Relógio de bolso','Para às 7h58 todos os dias. Ele diz que é para nunca se atrasar. Ninguém entende a lógica.']]}},
@@ -25,7 +26,7 @@ const HOMES={
     [8,4,'Foto da inauguração','Celeste na porta do Café Ponto Zero, com farinha até no cabelo. Na mão, a primeira xícara que vendeu.'],
     [12,7,'Vasos de flores','A Nina diz que ela exagera nas flores. Ela concorda e compra mais um vaso por semana.']]}},
  casa_c3:{n:'Casa do Brutus',cor:'#ff8a3d',reg:'cidade',door:[38,36],floor:TK.FT,build(M){ofurn(M,1,2,2,3,FURN.bed);ofurn(M,9,5,2,1,FURN.table);ofurn(M,11,2,2,2,FURN.logs);
-   wall(M,'axes',0,6,1.3);wall(M,'shield',0,9.5,1.3);prop(M,'dbarrel',12,7,1,{dr:(c,q)=>{if(W8i())v8img(c,'v8w','dbarrel',0,Math.round(q.x),Math.round(q.y),GP*.5,{sm:false})}});prop(M,'pf_crate',1,7,1);
+   wall(M,'axes',0,6,1.3);prop(M,'dbarrel',12,7,1,{dr:(c,q)=>{if(W8i())v8img(c,'v8w','dbarrel',0,Math.round(q.x),Math.round(q.y),GP*.5,{sm:false})}});prop(M,'pf_crate',1,7,1);
    M.spots.v8i=[[6,4,'Martelo pendurado','O primeiro martelo do Brutus. O cabo foi trocado onze vezes. A cabeça, nunca.'],
     [10,7,'Foto na mesa','Bento, de capacete de mineiro, sorrindo para a câmera. A moldura é de ferro, batida à mão.'],
     [3,6,'Cama dura','Uma tábua com um cobertor. Ele diz que colchão amolece o caráter.']]}},
