@@ -14,7 +14,7 @@ import sys, os, re, json, base64
 SRC, ATLAS, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 UIDIR = sys.argv[4] if len(sys.argv) > 4 else None
 HERE = os.path.dirname(os.path.abspath(__file__))
-ORDER = ['core.js', 'oculus.js', 'fixes.js', 'fixes2.js', 'ui.js', 'hub.js', 'fixes3.js', 'fish.js', 'farm.js', 'interiors.js', 'fp.js', 'spider.js', 'ninho87.js', 'bosses2.js', 'glacia.js', 'fp2.js', 'world.js', 'seasons.js', 'casas87.js', 'minigames.js', 'farm8.js', 'farm87.js', 'place87.js', 'deserto87.js', 'snowhex.js', 'bars8.js', 'drac8.js', 'fix87.js', 'dev87.js', 'hitbox8.js']
+ORDER = ['core.js', 'oculus.js', 'fixes.js', 'fixes2.js', 'ui.js', 'hub.js', 'fixes3.js', 'fish.js', 'farm.js', 'interiors.js', 'fp.js', 'spider.js', 'ninho87.js', 'bosses2.js', 'glacia.js', 'fp2.js', 'world.js', 'seasons.js', 'casas87.js', 'minigames.js', 'farm8.js', 'farm87.js', 'place87.js', 'deserto87.js', 'snowhex.js', 'bars8.js', 'drac8.js', 'dims87.js', 'fix87.js', 'dev87.js', 'hitbox8.js']
 VERSION = '8.7.0'
 
 h = open(SRC, encoding='utf-8').read()
