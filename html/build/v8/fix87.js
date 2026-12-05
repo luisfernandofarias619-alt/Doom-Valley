@@ -50,7 +50,7 @@ aiAranha=function(e,dt){mobBase(e,dt);const d=Math.hypot(player.x-e.x,player.y-e
 
 /* ---------- objeto alto à frente do Nick nas arenas (estátua, pilar, coluna) ---------- */
 function occl87(){const A=ARN.cur;if(!A||V6.scn==='garden'||!A.obj||!A.obj.length)return;if(typeof isReg==='function'&&isReg())return;const c=ctx;
- for(const o of A.obj){if(!o||!o.dr||o.dead||!o.solid)continue;const dy=o.y-player.y,hw=(o.hw||o.r||28)+24;if(dy<=2||dy>210||Math.abs(o.x-player.x)>hw)continue;safe(o.dr,c,o,A.tm||0)}}
+ for(const o of A.obj){if(!o||!o.dr||o.dead||!o.solid||o.noOcc)continue;const dy=o.y-player.y,hw=(o.hw||o.r||28)+24;if(dy<=2||dy>210||Math.abs(o.x-player.x)>hw)continue;safe(o.dr,c,o,A.tm||0)}}
 {const _ra=NF.renderAfterWorld;NF.renderAfterWorld=function(){safe(occl87);if(_ra)_ra.apply(this,arguments)}}
 
 /* ---------- TV num rack do tamanho dela ---------- */
@@ -75,5 +75,23 @@ function k7FixPois(M,seed){if(!M||!M.pois||!M.gate)return;const bad=q=>Math.hypo
    continuava). Depois de montar as estruturas, célula reservada ou de água perde o entulho. ---------- */
 HUB.gst.push(L=>{const F=NF.farm8,h=hb();if(!F||!h||!h.field||!Array.isArray(L))return;const gone=new Set();for(let i=0;i<F.FW*F.FH;i++){const q=h.field.c[i];if(q&&q.dz&&!F.farmable(i)){delete q.dz;delete q.dh;gone.add('fzb'+i)}}
  if(gone.size){for(let k=L.length-1;k>=0;k--)if(L[k]&&gone.has(L[k].id))L.splice(k,1);HUB.dbgDz=(HUB.dbgDz||0)+gone.size}});   // o bloqueio dessas células já tinha entrado na lista: sai junto
+/* ---------- barra do Oculus: a vida aparece por cima da moldura (o miolo da arte é opaco e escondia o preenchimento) ---------- */
+{const _bb=NF.bossBar;let trail=1,tid=null;NF.bossBar=(c,b)=>{const O=NF.oc8&&NF.oc8();if(!(b&&b.bd&&b.bd.id==='illuminati')||!O||!ARN.cur||O.A!==ARN.cur)return _bb(c,b);if(O.intro)return true;
+ const T=ATL.v8oc&&ATL.v8oc.bar,im=atl('v8oc');if(!T||!im)return _bb(c,b);
+ const f=T[0],w=Math.min(600,VW-24),k=w/f[2],h=f[3]*k,x=(VW-w)/2,y=VH-h-10,ix=x+158*k,iw=(846-158)*k,iy=y+39*k,ih=21*k,fr=cl(b.hp/b.maxHp,0,1);
+ if(tid!==b){tid=b;trail=fr}trail=fr<trail?Math.max(fr,trail-.25/60):fr;
+ c.save();c.imageSmoothingEnabled=true;c.drawImage(im,f[0],f[1],f[2],f[3],x,y,w,h);c.fillStyle='#120c04';c.fillRect(ix,iy,iw,ih);
+ c.fillStyle='rgba(255,245,220,.55)';c.fillRect(ix,iy,iw*trail,ih);   /* rastro do dano */
+ const ph=O.ph||1,C=[null,['#fff3b0','#ffc21a','#9a5a06'],['#ffd8a0','#ff8a1a','#8a3a06'],['#fff8d0','#ffd84a','#b8860b'],['#ffffff','#d8f4ff','#7a9ab8']][ph]||['#fff3b0','#ffc21a','#9a5a06'];
+ const g=c.createLinearGradient(0,iy,0,iy+ih);g.addColorStop(0,C[0]);g.addColorStop(.45,C[1]);g.addColorStop(1,C[2]);c.fillStyle=g;c.fillRect(ix,iy,iw*fr,ih);
+ {const sx=ix+((gameTime*170)%(iw+140))-70;c.save();c.beginPath();c.rect(ix,iy,iw*fr,ih);c.clip();c.globalCompositeOperation='lighter';c.globalAlpha=.32;const g2=c.createLinearGradient(sx-40,0,sx+40,0);g2.addColorStop(0,'rgba(255,255,255,0)');g2.addColorStop(.5,'rgba(255,255,255,.9)');g2.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g2;c.fillRect(sx-40,iy,80,ih);c.restore()}
+ c.fillStyle='rgba(255,255,255,.35)';c.fillRect(ix,iy,iw*fr,Math.max(1,ih*.18));
+ if(b.vuln>1){c.globalCompositeOperation='lighter';c.globalAlpha=.3+.25*Math.sin(gameTime*14);c.fillStyle='#fff';c.fillRect(ix,iy,iw*fr,ih);c.globalCompositeOperation='source-over';c.globalAlpha=1}
+ for(const m of[.7,.4,.15]){const mx=ix+iw*m;c.fillStyle='#1a0e02';c.fillRect(mx-2,iy-2,4,ih+4);c.fillStyle=fr>m?'#ffe9a8':'#6a4a1a';c.beginPath();c.moveTo(mx,iy-7);c.lineTo(mx+5,iy-1);c.lineTo(mx,iy+5);c.lineTo(mx-5,iy-1);c.closePath();c.fill()}   /* as quatro formas */
+ if(b.vuln>1||b.stun8>0){c.globalCompositeOperation='lighter';c.globalAlpha=.5+.3*Math.sin(gameTime*10);c.fillStyle=RG(c,x+117*k,y+44*k,2,46*k,'#fff3a0','#fff3a000');c.fillRect(x+50*k,y-12,140*k,h+24);c.globalCompositeOperation='source-over';c.globalAlpha=1}   /* o olho do emblema acende */
+ const st=['','O VIGILANTE','O INQUISIDOR','O DEUS DE OURO','O ABSOLUTO'][ph]||'',txt='OCULUS ILLUMINATUS · '+st+(b.stun8>0?' · ATORDOADO':'');
+ c.font="700 "+Math.max(10,Math.round(13*Math.min(1.15,k*1.7)))+"px 'DVPixel',monospace";c.textAlign='center';c.lineJoin='round';c.lineWidth=4;c.strokeStyle='#000';c.strokeText(txt,ix+iw/2,y-4);c.fillStyle='#ffe9a8';c.fillText(txt,ix+iw/2,y-4);
+ c.font="700 9px 'DVPixel',monospace";c.textAlign='right';c.lineWidth=3;c.strokeStyle='rgba(0,0,0,.6)';c.strokeText(Math.ceil(fr*100)+'%',ix+iw-5,iy+ih*.72);c.fillStyle='#fff8e0';c.fillText(Math.ceil(fr*100)+'%',ix+iw-5,iy+ih*.72);
+ c.restore();return true}}
 NF.fix87={occl:occl87,pois:k7FixPois};
 }
