@@ -1,9 +1,28 @@
-# DOOM VALLEY — versão HTML 8.6
+# DOOM VALLEY — versão HTML 8.7
 
 `doom-valley.html` é o jogo completo num arquivo só (abre direto no navegador, inclusive no celular).
 Ele é montado a partir do HTML 7.3 enviado pelo criador, que fica preservado sem alterações em
 `source/doom-valley_v7.3.html`. Nada do jogo original foi apagado: a v8 entra como camadas novas
 dentro do motor (o mesmo jeito que as versões 7.1, 7.2 e 7.3 foram feitas).
+
+## O que mudou na 8.7
+
+Relatório técnico completo (análise do jogo inteiro, simulação, balanceamento e lista do que falta):
+[`RELATORIO_TECNICO_8.7.md`](RELATORIO_TECNICO_8.7.md).
+
+| Pedido | O que foi feito |
+|---|---|
+| Dimensão do gelo com 3 chefes na mesma luta (fichas boss1/2/3 e ideias) | **Ossuário de Gelo** (`glacia.js`, reescrito): fase 0 com KAR (pisão que ergue parede de gelo protegendo GLACIA, varredura em quem fica atrás; bater no pé levantado cancela o pisão) e KOR (dash que deixa piso escorregadio, mordida), GLACIA no altar com escudo de 10%; matar um enfurece o outro 5 s; a ordem muda a fase 1 (KAR primeiro: ela sem escudo e mais rápida; KOR primeiro: mais lenta, com meio escudo por 20 s). Fase 1: giro do cajado (anel + 8 lascas em espiral), chuva de lascas com sombra crescendo, sopro escudo, cansaço depois de 3 golpes. Fase 2: o selo quebra, silêncio, o chão congela e o OSSARION se remonta; armadura em 3 partes quebrada por pilares (que caem nele, mas soltam a Ressonância Óssea, segura atrás de pilar inteiro) ou por 3 lascas dos bichinhos; 5 s de joelhos. Arena nova: ossuário com nichos de crânios, altar, selo, lustre de ossos, braseiros, pingentes, montes de ossos. GLACIA menor (1,3×). |
+| Grade de construção estilo Stardew | `place87.js`: na Nina, CONSTRUIR leva à fazenda com a grade e a planta da construção (verde/vermelho por célula: entulho, planta, cerca, máquina, outra construção, lago, estufa); setas/WASD/toque movem, Enter/E/clique confirmam, Esc cancela; só cobra ao confirmar. "Mover construções" grátis. |
+| Modo Dev: pegar qualquer item, hitboxes de tudo, informações dos objetos | `dev87.js` (5 toques no Nick liga): botão DEV com busca de itens e quantidade, moedas, hitboxes de tudo (inclusive decorações e colisão fina de 8 px), inspetor por toque/clique, viagem para qualquer região/mundo, curar, imortal. |
+| Deserto: quebrar palmeiras, pescar, caverna feia, outra direção | `deserto87.js`: palmeiras cortáveis (voltam em 5 dias), pesca no oásis com 4 peixes novos, paredão de arenito, boca da mina nova (escoras, trilho, lanterna, placa, carrinho). Deserto sai pela borda oeste da fazenda; ao sul da cidade, o Cemitério Velho. |
+| Fazenda parecida com Stardew | Lavoura livre em toda a fazenda, estufa comprada que protege nas 4 estações, sem rega automática, mala e baú dentro da casa, caminho central para a cidade e lateral para o museu, tudo à venda nas lojas (Carpintaria, Armazém, Ferraria), Árvore da Memória do Cainos, portal de gelo animado, fogueira com grelha. |
+| Aranha com as estruturas novas | `ninho87.js`: chão de lajes com musgo, ninho com ovos e casulos, pilares e estátuas do Cainos (os pilares antes nem eram desenhados: colisão invisível), filhotes que agora nascem na arena com aviso. |
+| Barra do Oculus | A vida agora aparece por cima da moldura (antes ficava escondida atrás do miolo opaco da arte), com rastro do dano, cor por forma, marcas das formas e título legível. |
+| Armas e armaduras no Nick | A armadura recolore o casaco com a cor da peça; a arma muda a arma da mão (cor, comprimento, canos). Saíram os retângulos antigos. |
+| Casas mais bonitas | `casas87.js`: telhas em fileiras, tábuas/tijolos, venezianas, degrau e lanterna na porta, rodapé de pedra, fumaça nas chaminés. |
+| Estruturas novas nos mundos | `dims87.js`: rochas e ruínas do Cainos na paleta de cada mundo, portão do chefe em arco de pedra com porta de cadeado (Loris C.), chão com lajes gastas e pedrinhas. |
+| Erros dos prints | Carpintaria com botões duplicados; lago sem colisão; contagem dos frutos; aranha robô (dano pelo alcance do bote, mais fraca); bichos por cima das árvores; Nick por cima de estátuas; TV grande; postes virados para a rua; Ossian em cima do portão do chefe; laboratório (estante na parede, vão atrás dos tanques); entulho invisível embaixo de construções. |
 
 ## O que mudou na 8.6
 
@@ -115,11 +134,14 @@ O código novo fica em `html/build/v8/` (`core.js`, `oculus.js`, `fixes.js`, `fi
 | minigames (AllGames), Aleksandr Makarov | Jogo da Velha, Boliche de Abóboras, Hóquei no Gelo | comercial ok, pode modificar; sem redistribuir os arquivos; **crédito obrigatório** |
 | Pixel Plains Furniture Pack (grátis), Jose Javier (SnowHex) e NandooPX | cozinha, loja, escritório, vasos | comercial ok, pode editar; sem revenda nem redistribuir; crédito apreciado |
 | Pixel Plains Crops Pack (abóboras, grátis), Jose Javier (SnowHex) | abóbora da lavoura, adereços de outono | comercial ok, pode modificar; sem revenda; crédito apreciado; proíbe NFT/cripto |
+| Frostmere Depths, domecore (arte gerada com PixelLab, segundo o README do pacote) | GLACIA, OSSARION, bichinhos de gelo, portal de gelo, paredes, pilares, braseiros, pingentes, estátuas, lápides, ossos, piso escorregadio | comercial ok, pode modificar (README interno do pacote) |
+| Pixel Art Top Down - Basic, Cainos | lajes, pilares, estátuas, círculo de pedra, paredes com musgo, arcos, pedras, entulho, Árvore da Memória | comercial ok, crédito apreciado |
+| 16x16 Top Down Puzzle System, Loris C. | porta com cadeado do portão do chefe | comercial ok, pode modificar; sem revenda, NFT ou treino de IA |
 | Pixelify Sans, Jacquard 24 | fontes | SIL OFL 1.1 |
 
 Não usados: **Modern Interiors Free (LimeZu)** e **Harvest Summer Free (SnowHex)**, porque a licença da versão grátis proíbe uso comercial. Ainda não
 entraram (licença ok, falta de tempo ou de lugar certo): Modern Convenience Store (arte em alta resolução, não pixel art), Kenney Board
 Game Info, World of Solaria (vaca), Pixel Lands (o Nick usa o Brakkosaur para combinar com os moradores), o jardim
-isométrico (outra projeção), `magic/purple`, `Objects/traps` e os VFX soltos. Do SnowHex, ficaram de fora por não serem melhores que o
+isométrico (outra projeção), `magic/purple` (o portal roxo saiu na 8.7: agora é o portal de gelo do Frostmere), `Objects/traps` e os VFX soltos. Do SnowHex, ficaram de fora por não serem melhores que o
 atual: terreno, árvores e solo do Pixel Plains, piso dos interiores, Fire Zone (licença comercial sem edição), animação de golpe
 e ícones de ferramenta (CC0, mas sem enxada, regador e vara).
