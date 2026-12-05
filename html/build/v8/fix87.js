@@ -9,7 +9,10 @@
    - Bichos (coelho, raposa, cervo...) desenhados por cima das árvores: entram no mesmo passe ordenado pelo pé.
    - Nick por cima de estátuas, pilares e colunas nas arenas: o objeto alto à frente é redesenhado por cima dele.
    - TV da casa grande demais para o móvel: agora fica num rack de duas portas, do tamanho dela.
-   - Postes: a lanterna vira para o lado da rua (antes todos olhavam para a esquerda). */
+   - Postes: a lanterna vira para o lado da rua (antes todos olhavam para a esquerda).
+   - Mundo aberto: o Ossian (mercador errante), o altar, a fonte e os esconderijos não nascem mais em cima do portão do
+     chefe, da saída ou do ponto de chegada (o portão ficava tapado pelo personagem).
+   - Fazenda: entulho que ficou embaixo de construção (invisível, mas batia) some quando as estruturas são montadas. */
 {
 /* ---------- loja ---------- */
 {const _so=shopOpen;shopOpen=function(id,tab){const S=SHOPS[id],why=S?shopWhy(id):'';
@@ -58,7 +61,19 @@ function occl87(){const A=ARN.cur;if(!A||V6.scn==='garden'||!A.obj||!A.obj.lengt
 /* ---------- postes: lanterna para o lado da rua ---------- */
 for(const id in HRG){const H=HRG[id];if(!H||!H.gen||!H.out)continue;const g0=H.gen;H.gen=function(){const M=g0.apply(this,arguments);try{
   const road=(i,j)=>{const t=mGet(M,i,j);return t===TK.PA||t===TK.ST||t===TK.WD};
-  for(const o of M.obj){if(o.nm!=='lamp'||!o.dr)continue;const tx=Math.floor(o.x/TL),ty=Math.floor((o.y-4)/TL);let L=0,Rr=0;for(let k=1;k<=4;k++){if(road(tx-k,ty)||road(tx-k,ty-1))L+=5-k;if(road(tx+k,ty)||road(tx+k,ty-1))Rr+=5-k}
+  for(let i=M.obj.length-1;i>=0;i--){const o=M.obj[i];if(o.nm!=='lamp'||!o.dr)continue;const tx=Math.floor(o.x/TL),ty=Math.floor((o.y-4)/TL),r2=k=>k===TK.ST||k===TK.PA;
+   if(r2(M.t[ty*M.w+tx])&&r2(M.t[ty*M.w+tx-1])&&r2(M.t[ty*M.w+tx+1])){M.obj.splice(i,1);M.so[ty*M.w+tx]=0;M.lights=M.lights.filter(l=>Math.hypot(l[0]-(tx+.5)*TL,l[1]-(ty+.2)*TL)>6);continue}   // poste no meio da rua sai
+   o.v8=1;let L=0,Rr=0;   /* o.v8: o giro antigo (metade direita do mapa) não mexe mais; a lanterna do desenho olha para a esquerda */for(let k=1;k<=4;k++){if(road(tx-k,ty)||road(tx-k,ty-1))L+=5-k;if(road(tx+k,ty)||road(tx+k,ty-1))Rr+=5-k}
    if(Rr>L){const d0=o.dr;o.dr=function(c,q){c.save();c.translate(q.x,0);c.scale(-1,1);c.translate(-q.x,0);d0(c,q);c.restore()}}}}catch(e){errs.push('v8.7 postes: '+e.message)}return M}}
-NF.fix87={occl:occl87};
+/* ---------- mundo aberto: o Ossian (mercador errante) e outros pontos nasciam em cima do portão do chefe ---------- */
+function k7FixPois(M,seed){if(!M||!M.pois||!M.gate)return;const bad=q=>Math.hypot(q.x-M.gate.x,q.y-M.gate.y)<320||Math.hypot(q.x-M.exit.x,q.y-M.exit.y)<260||Math.hypot(q.x-M.st[0],q.y-M.st[1])<260;
+ for(const p of M.pois){if(!bad(p))continue;const rn=arRng(((seed|0)^Math.imul(p.x|0,2654435761))>>>0);
+  for(let t=0;t<120;t++){const x=300+rn()*(M.W-600),y=300+rn()*(M.H-600),q={x,y};if(bad(q)||M.seals.some(s=>Math.hypot(s.x-x,s.y-y)<380)||M.pois.some(o=>o!==p&&Math.hypot(o.x-x,o.y-y)<380))continue;
+   if(M.obs&&M.obs.some(o=>Math.hypot(o.x-x,o.y-y)<(o.r||Math.max(o.hw||0,o.hh||0))+60))continue;p.x=x;p.y=y;break}}}
+{const _mg=mwGen;mwGen=function(d,seed){const M=_mg.apply(this,arguments);try{k7FixPois(M,seed)}catch(e){errs.push('v8.7 pontos do mundo: '+e.message)}return M}}
+/* ---------- fazenda: tronco e pedra "invisíveis" = entulho antigo embaixo de construção (o desenho dela cobre, a colisão
+   continuava). Depois de montar as estruturas, célula reservada ou de água perde o entulho. ---------- */
+HUB.gst.push(L=>{const F=NF.farm8,h=hb();if(!F||!h||!h.field||!Array.isArray(L))return;const gone=new Set();for(let i=0;i<F.FW*F.FH;i++){const q=h.field.c[i];if(q&&q.dz&&!F.farmable(i)){delete q.dz;delete q.dh;gone.add('fzb'+i)}}
+ if(gone.size){for(let k=L.length-1;k>=0;k--)if(L[k]&&gone.has(L[k].id))L.splice(k,1);HUB.dbgDz=(HUB.dbgDz||0)+gone.size}});   // o bloqueio dessas células já tinha entrado na lista: sai junto
+NF.fix87={occl:occl87,pois:k7FixPois};
 }

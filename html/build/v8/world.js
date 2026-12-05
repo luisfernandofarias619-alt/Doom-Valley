@@ -133,7 +133,8 @@ ofurn(M,12,2,1,1,(c,x,y,w,h)=>{if(W8()){dw(c,'pf_barrel',0,x+w/2,y+h);dw(c,'pf_c
 /* Laboratório maior: dois consoles, dois tanques, maca de exame, estante e uma mesa de anotações */
 {const H=HRG.lab;if(H&&H.gen){const g0=H.gen;H.gen=function(){if(!W8())return g0.apply(this,arguments);const M=room(17,11,TK.FT);
  odoorIn(M,8,10,'cidade',21,37);ofurn(M,1,2,3,2,FURN.term);ofurn(M,4,2,3,2,FURN.term);M.spots.shop=[4,5];
- for(const x of[11,13])ofurn(M,x,2,2,3,FURN.tank);ofurn(M,15,2,1,2,FURN.shelf);
+ for(const x of[10,12])ofurn(M,x,2,2,2,FURN.tank);ofurn(M,14,2,2,2,FURN.shelf);   // v8.7: tanques encostados na parede (sem vão atrás) e a estante dentro da sala (antes atravessava a parede da direita)
+ ofurn(M,7,2,1,1,FURN.plant);ofurn(M,9,2,1,1,FURN.plant);ofurn(M,15,5,1,2,FURN.fridge);ofurn(M,6,5,5,3,FURN.rug);   // vasos embaixo da janela, geladeira de amostras e tapete: a sala não fica vazia
  ofurn(M,12,7,3,2,(c,x,y,w,h)=>{if(W8())dw(c,'pad',Math.floor(HUB.t*4),x+w/2,y+h+6,{sx:.7,sy:.7})});M.spots.pad=[13,9];
  ofurn(M,2,7,3,1,FURN.desk);M.spots.notes=[3,9];   // v8.7: o quadro ficava em cima da janela (8) e entre tanques altos
 

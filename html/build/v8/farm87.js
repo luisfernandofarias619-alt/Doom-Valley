@@ -290,5 +290,5 @@ NF.hubDef('cemiterio',{n:'Cemitério Velho',cor:'#b8c0d0',out:1,music:'sh_bosque
  M.spots.fish=[];for(let y=24;y<33;y++)for(let x=34;x<47;x++){const t=mGet(M,x,y);if(t===TK.WA||M.so[y*50+x])continue;if([[1,0],[-1,0],[0,1],[0,-1]].some(d=>mGet(M,x+d[0],y+d[1])===TK.WA))M.spots.fish.push([x,y,'lago'])}
  return M}});
 
-NF.farm87={ghCells,ghHas,ghOn,tree:TREE_AT,gate:GATE_AT,west:WEST_Y};
+NF.farm87={ghCells,ghHas,ghOn,tree:TREE_AT,gate:GATE_AT,west:WEST_Y,stock:id=>{try{return SHOPS[id].stock().map(e=>e[0])}catch(e){return 'ERR '+e.message}}};
 }
