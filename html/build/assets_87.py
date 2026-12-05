@@ -39,7 +39,7 @@ A.save(OUT)
 # Atlas v8gl (v8.7): GLACIA e o fosso do OSSARION, com arte do "Frostmere Depths" (domecore): uso em jogos comerciais e
 # modificação liberados no README do pacote (o README de fora diz que a arte foi gerada com PixelLab).
 #   Hollow Queen -> GLACIA (idle, ataque 1 e 2 com o cajado, giro em espiral, morte que vira gelo)
-#   Great Frozen Skull -> OSSARION no fosso (idle, rugido, olhos vermelhos)
+#   Frozen Warden -> OSSARION (o guardião de machado que se remonta do gelo); Great Frozen Skull fica guardada no atlas
 #   Snow Sprite -> os bichinhos de gelo que ela acorda
 #   parede de gelo quebrável, pilar, correntes, ossos, espinhos, estátua, braseiro e pingentes animados
 # Cada animação é recortada pela caixa que junta todos os quadros (a âncora não pula entre quadros).
@@ -70,6 +70,9 @@ if B87:
         anim(n, C + 'enemies/great-frozen-skull/animations/' + a, 65, 118)    # base de gelo da caveira
     for a, n in (('idle', 'sp_idle'), ('attack1', 'sp_atk'), ('die', 'sp_die')):
         anim(n, C + 'enemies/snow-sprite/animations/' + a, 64, 70)            # centro do corpo da fada
+    # Frozen Warden -> OSSARION (machado; a morte que vira gelo, tocada ao contrário, é ele se remontando)
+    for a, n in (('idle', 'ow_idle'), ('attack1', 'ow_a1'), ('attack2', 'ow_a2'), ('attack3', 'ow_a3'), ('die', 'ow_die'), ('walk', 'ow_walk')):
+        anim(n, C + 'elites/frozen-warden/animations/' + a, 35, 60)           # pés em y=60
     E = os.path.join(FD, 'environment')
 
     def prop(name, rel, anchor=(0.5, 1.0)):
@@ -83,6 +86,13 @@ if B87:
     prop('bones', 'props/bones.png')
     prop('spikes', 'props/ice-spikes.png')
     prop('statue', 'props/frozen-statue.png')
+    prop('icefl', 'interactive/slippery-ice-floor.png', (0.5, 0.5))      # rastro do KOR
+    prop('door_l', 'interactive/frozen-door-locked.png')
+    prop('door_o', 'interactive/frozen-door-open.png')
+    prop('grave', 'props/gravestone.png')
+    prop('rack', 'props/weapon-rack.png')
+    prop('barrel', 'props/frozen-barrel.png')
+    prop('crate', 'props/frozen-crate.png')
     for rel, n in (('animated/frozen-brazier/animations/idle/idle.png', 'brazier'), ('animated/dripping-icicles/animations/idle/idle.png', 'icicle')):
         fr = strip(os.path.join(E, rel))
         bb = None
